@@ -1,0 +1,76 @@
+
+21. Printing statistics.
+
+=== bwf_u10 ===
+
+   Number of wires:              17163
+   Number of wire bits:          17217
+   Number of public wires:         125
+   Number of public wire bits:     179
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              15092
+     AND2_X1                       275
+     AND2_X2                        15
+     AND2_X4                         8
+     AND3_X1                        16
+     AND3_X2                         2
+     AND3_X4                        12
+     AND4_X1                         8
+     AOI21_X1                      792
+     AOI21_X2                       42
+     AOI21_X4                        9
+     AOI22_X1                       14
+     AOI22_X2                        2
+     AOI22_X4                        1
+     BUF_X1                        176
+     BUF_X2                          9
+     BUF_X4                         35
+     BUF_X8                          4
+     CLKBUF_X1                       9
+     CLKBUF_X2                       4
+     CLKBUF_X3                       1
+     DFF_X1                         89
+     HA_X1                        1979
+     INV_X1                       2933
+     INV_X2                        112
+     INV_X4                         67
+     INV_X8                         12
+     MUX2_X1                        72
+     NAND2_X1                     2740
+     NAND2_X2                      613
+     NAND2_X4                      274
+     NAND3_X1                      775
+     NAND3_X2                      131
+     NAND3_X4                       28
+     NAND4_X1                       93
+     NAND4_X2                        1
+     NOR2_X1                       903
+     NOR2_X2                        30
+     NOR2_X4                        15
+     NOR3_X1                       142
+     NOR3_X2                         3
+     NOR3_X4                         3
+     NOR4_X1                       104
+     NOR4_X4                         2
+     OAI21_X1                     1065
+     OAI21_X2                      113
+     OAI21_X4                       14
+     OAI221_X1                      43
+     OAI22_X1                       41
+     OAI22_X2                        5
+     OR2_X1                        423
+     OR2_X2                         39
+     OR2_X4                          8
+     OR3_X1                         28
+     OR4_X1                          9
+     OR4_X2                          2
+     XNOR2_X1                      688
+     XNOR2_X2                        3
+     XOR2_X1                        55
+     XOR2_X2                         1
+
+   Chip area for module '\bwf_u10': 18555.096000
+     of which used for sequential elements: 402.458000 (2.17%)
+

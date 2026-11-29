@@ -1,0 +1,4 @@
+nangate45 bwf_u10 zero-delay: 60 vectors, 0 mismatches, P = 1.9387 mW, E/run = 620.39 pJ (16 cycles at 20.0 ns)
+asap7 bwf_u10 zero-delay: 60 vectors, 0 mismatches, P = 0.3950 mW, E/run = 87.23 pJ (16 cycles at 13.8 ns)
+nangate45 bwf_u10 sdf-delay: 20 vectors, 0 mismatches, P = 45.8484 mW, E/run = 14671.48 pJ (16 cycles at 20.0 ns)
+asap7 bwf_u1 sdf-delay: 60 vectors, 0 mismatches, P = 2.5033 mW, E/run = 2154.58 pJ (151 cycles at 5.7 ns)

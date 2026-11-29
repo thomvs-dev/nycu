@@ -1,0 +1,31 @@
+OpenSTA 3.2.0 28d7a0b512 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13181, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13214, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13247, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13280, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13313, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13346, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13379, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 14776, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 14809, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_u10/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 14842, timing group from output port.
+Warning 198: /opt/orfs22/flow/results/asap7/bwf_u10/base/6_final.v line 16664, module TAPCELL_ASAP7_75t_R not found. Creating black box for TAP_657.
+Warning 198: /opt/orfs22/flow/results/asap7/bwf_u10/base/6_final.v line 65251, module FILLERxp5_ASAP7_75t_R not found. Creating black box for FILLER_0_2.
+Warning 1452: clock core_clock vcd period 13800.000 differs from SDC clock period 9500.000
+Annotated 47955 pin activities.
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           1.602388e-05 8.232941e-06 1.590618e-08 2.427273e-05   6.1%
+Combinational        1.566908e-04 1.923053e-04 2.526367e-06 3.515225e-04  89.0%
+Clock                5.830281e-06 1.341149e-05 7.175585e-09 1.924895e-05   4.9%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.785450e-04 2.139499e-04 2.549451e-06 3.950442e-04 100.0%
+                            45.2%        54.2%         0.6%

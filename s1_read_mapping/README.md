@@ -50,6 +50,15 @@ python3 src/get_chr21.py                                 # human chr21 from nf-c
 
 Seeds are fixed in the scripts. Run every script from this folder.
 
+## Digital CMOS baseline (A2)
+```
+python3 rtl/make_vectors.py synth_global; python3 rtl/make_vectors.py synth_semi; python3 rtl/make_vectors.py real_semi 2000
+iverilog -g2012 -DSEMI=1 -DFREESTART=1 -DU=1 -DVEC=\"rtl/vec_real_semi_2000.hex\" -DN=2000 rtl/tb_bwf.v rtl/bwf_filter.v && vvp a.out
+rtl/orfs/make_designs.sh <ORFS>/flow rtl          # ORFS configs; then make DESIGN_CONFIG=./designs/<platform>/bwf_u1/config.mk
+python3 rtl/orfs/gl_power.py <ORFS>/flow nangate45 bwf_u1 7.7 1 $PWD/rtl/vec_real_semi_300.hex 300 <outdir>
+```
+Results and toolchain notes: `results/a2/A2_RESULTS.md`.
+
 ## Files
 - `src/netlist.py` filter netlist generator (cells, variants, TMR, check), `src/affine.py` / `src/affine_param.py` second stage
 - `src/sim.c` bit-parallel simulator, 512 instances per pass, fault modes 0-7 (see header)

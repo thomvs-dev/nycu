@@ -1,0 +1,19 @@
+OpenSTA 3.2.0 28d7a0b512 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning 1452: clock core_clock vcd period 20.000 differs from SDC clock period 16.000
+Annotated 47959 pin activities.
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.878088e-05 3.005459e-05 9.537455e-06 7.837292e-05   4.0%
+Combinational        5.626081e-04 7.174451e-04 5.538807e-04 1.833934e-03  94.6%
+Clock                1.017990e-05 1.544605e-05 7.750963e-07 2.640104e-05   1.4%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                6.115687e-04 7.629456e-04 5.641936e-04 1.938708e-03 100.0%
+                            31.5%        39.4%        29.1%

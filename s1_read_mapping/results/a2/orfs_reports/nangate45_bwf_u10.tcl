@@ -1,0 +1,8 @@
+read_liberty /opt/orfs22/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib
+read_verilog /opt/orfs22/flow/results/nangate45/bwf_u10/base/6_final.v
+link_design bwf_u10
+read_sdc /opt/orfs22/flow/results/nangate45/bwf_u10/base/6_final.sdc
+read_spef /opt/orfs22/flow/results/nangate45/bwf_u10/base/6_final.spef
+set_propagated_clock [all_clocks]
+report_checks -path_delay max -format end -group_path_count 1
+report_checks -path_delay min -format end -group_path_count 1

@@ -1,0 +1,59 @@
+
+21. Printing statistics.
+
+=== bwf_u1 ===
+
+   Number of wires:               2521
+   Number of wire bits:           2539
+   Number of public wires:         111
+   Number of public wire bits:     129
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2184
+     AND2_X1                        31
+     AND3_X1                         2
+     AND4_X1                         1
+     AOI21_X1                      110
+     AOI21_X4                        1
+     AOI22_X1                        1
+     BUF_X1                         35
+     BUF_X16                         1
+     BUF_X2                          4
+     BUF_X4                          8
+     CLKBUF_X1                       4
+     CLKBUF_X2                       1
+     DFF_X1                         89
+     HA_X1                         245
+     INV_X1                        430
+     INV_X2                         10
+     INV_X4                          5
+     MUX2_X1                         2
+     NAND2_X1                      442
+     NAND2_X2                       97
+     NAND2_X4                       48
+     NAND3_X1                       71
+     NAND3_X2                        4
+     NAND3_X4                       13
+     NAND4_X1                       25
+     NOR2_X1                        50
+     NOR2_X2                         1
+     NOR2_X4                         2
+     NOR3_X1                        19
+     NOR3_X4                         1
+     NOR4_X1                        15
+     OAI21_X1                      213
+     OAI21_X2                       12
+     OAI221_X1                      22
+     OAI22_X1                       35
+     OR2_X1                         35
+     OR2_X2                          8
+     OR2_X4                          1
+     OR3_X1                          5
+     OR4_X1                          1
+     XNOR2_X1                       79
+     XOR2_X1                         5
+
+   Chip area for module '\bwf_u1': 2889.292000
+     of which used for sequential elements: 402.458000 (13.93%)
+

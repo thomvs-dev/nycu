@@ -1,0 +1,60 @@
+
+25. Printing statistics.
+
+=== bwf_u10 ===
+
+   Number of wires:              17057
+   Number of wire bits:          17111
+   Number of public wires:          85
+   Number of public wire bits:     139
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              15064
+     AND2x2_ASAP7_75t_R           1427
+     AND2x4_ASAP7_75t_R             35
+     AND3x2_ASAP7_75t_R            364
+     AND3x4_ASAP7_75t_R              1
+     AND4x2_ASAP7_75t_R            190
+     AO211x2_ASAP7_75t_R            47
+     AO21x2_ASAP7_75t_R           2380
+     AO221x2_ASAP7_75t_R            17
+     AO22x2_ASAP7_75t_R              9
+     AO31x2_ASAP7_75t_R            118
+     AO32x2_ASAP7_75t_R            120
+     BUFx12f_ASAP7_75t_R             1
+     BUFx2_ASAP7_75t_R             445
+     BUFx3_ASAP7_75t_R              51
+     BUFx4_ASAP7_75t_R               1
+     BUFx4f_ASAP7_75t_R             71
+     BUFx5_ASAP7_75t_R               3
+     BUFx6f_ASAP7_75t_R             82
+     BUFx8_ASAP7_75t_R               4
+     DFFLQNx2_ASAP7_75t_R           89
+     HAxp5_ASAP7_75t_R            1990
+     INVx2_ASAP7_75t_R            3610
+     INVx3_ASAP7_75t_R              28
+     INVx4_ASAP7_75t_R              11
+     INVx5_ASAP7_75t_R               6
+     INVx6_ASAP7_75t_R               2
+     INVx8_ASAP7_75t_R               2
+     NAND2x2_ASAP7_75t_R           873
+     NAND3x2_ASAP7_75t_R           131
+     NOR2x2_ASAP7_75t_R            213
+     NOR3x2_ASAP7_75t_R              6
+     OA211x2_ASAP7_75t_R            74
+     OA21x2_ASAP7_75t_R            917
+     OA22x2_ASAP7_75t_R             19
+     OA31x2_ASAP7_75t_R              2
+     OR2x2_ASAP7_75t_R             477
+     OR2x4_ASAP7_75t_R               2
+     OR2x6_ASAP7_75t_R               1
+     OR3x2_ASAP7_75t_R             223
+     OR4x2_ASAP7_75t_R             144
+     OR5x2_ASAP7_75t_R              66
+     XNOR2x2_ASAP7_75t_R           436
+     XOR2x2_ASAP7_75t_R            376
+
+   Chip area for module '\bwf_u10': 1576.535400
+     of which used for sequential elements: 27.250020 (1.73%)
+

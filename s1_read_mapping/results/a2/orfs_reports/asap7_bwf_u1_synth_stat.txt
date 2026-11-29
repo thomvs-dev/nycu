@@ -1,0 +1,53 @@
+
+25. Printing statistics.
+
+=== bwf_u1 ===
+
+   Number of wires:               2462
+   Number of wire bits:           2480
+   Number of public wires:          91
+   Number of public wire bits:     109
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2203
+     AND2x2_ASAP7_75t_R            248
+     AND2x4_ASAP7_75t_R              6
+     AND3x2_ASAP7_75t_R             59
+     AND4x2_ASAP7_75t_R             14
+     AO211x2_ASAP7_75t_R             7
+     AO21x2_ASAP7_75t_R            307
+     AO221x2_ASAP7_75t_R            12
+     AO22x2_ASAP7_75t_R              1
+     AO31x2_ASAP7_75t_R             34
+     AO32x2_ASAP7_75t_R             40
+     BUFx2_ASAP7_75t_R              45
+     BUFx3_ASAP7_75t_R               2
+     BUFx4_ASAP7_75t_R               1
+     BUFx4f_ASAP7_75t_R              5
+     BUFx5_ASAP7_75t_R               1
+     BUFx6f_ASAP7_75t_R             14
+     DFFLQNx2_ASAP7_75t_R           89
+     HAxp5_ASAP7_75t_R             256
+     INVx2_ASAP7_75t_R             499
+     INVx3_ASAP7_75t_R               3
+     INVx5_ASAP7_75t_R               1
+     INVx6_ASAP7_75t_R               1
+     NAND2x2_ASAP7_75t_R            76
+     NAND3x2_ASAP7_75t_R            13
+     NOR2x2_ASAP7_75t_R             49
+     NOR3x2_ASAP7_75t_R              2
+     OA211x2_ASAP7_75t_R            18
+     OA21x2_ASAP7_75t_R            139
+     OA22x2_ASAP7_75t_R             22
+     OA31x2_ASAP7_75t_R              1
+     OR2x2_ASAP7_75t_R              98
+     OR3x2_ASAP7_75t_R              27
+     OR4x2_ASAP7_75t_R              31
+     OR5x2_ASAP7_75t_R              11
+     XNOR2x2_ASAP7_75t_R            46
+     XOR2x2_ASAP7_75t_R             25
+
+   Chip area for module '\bwf_u1': 245.206440
+     of which used for sequential elements: 27.250020 (11.11%)
+

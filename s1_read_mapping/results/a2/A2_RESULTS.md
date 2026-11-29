@@ -60,7 +60,7 @@ P x T_clk x cycles per run, at a clock period slightly above the critical path (
 | Nangate45 | U = 1 | 2,974 µm² | 7.53 ns (133 MHz) | 151 | 0.88 M | 0.30 G | **449 pJ** | 1,124 pJ |
 | Nangate45 | U = 10 | 20,440 µm² | 19.64 ns (51 MHz) | 16 | 3.18 M | 0.16 G | **620 pJ** | 14,671 pJ (20 vectors) |
 | ASAP7 | U = 1 | 262 µm² | 5.57 ns (180 MHz) | 151 | 1.19 M | 4.5 G | **102 pJ** | 2,155 pJ (60 vectors; not credible, see Summary 4) |
-| ASAP7 | U = 10 | 1,603 µm² | 13.5 ns (74 MHz) | 16 | 4.63 M | 2.9 G | **87 pJ** | SEE_A7U10 |
+| ASAP7 | U = 10 | 1,603 µm² | 13.5 ns (74 MHz) | 16 | 4.63 M | 2.9 G | **87 pJ** | not completed (timed simulation stopped after 590 MB of glitch events) |
 
 Power breakdown, U = 1 zero-delay: Nangate45 sequential 0.094 mW, combinational 0.241 mW, clock 0.051 mW,
 leakage 0.078 mW of 0.386 mW total (leakage ~20% of energy at 45 nm); ASAP7 sequential 0.034 mW, combinational

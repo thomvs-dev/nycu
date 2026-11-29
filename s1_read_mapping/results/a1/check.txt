@@ -1,0 +1,27 @@
+gates 612990 (1.439x base); checker gates 186982 (30.5%)
+fault-free: distance exact and flag 0 on 2,000 instances of every class
+single true_0_2  : masked 62.00%  flagged 38.00% (of which value wrong 2.06%, false flag 35.94%)  silent value change 0.002%  silent decision flip 0.0000%  14s
+single true_5_6  : masked 62.20%  flagged 37.79% (of which value wrong 3.36%, false flag 34.43%)  silent value change 0.018%  silent decision flip 0.0000%  26s
+single decoy_7_10: masked 62.20%  flagged 37.79% (of which value wrong 4.29%, false flag 33.50%)  silent value change 0.017%  silent decision flip 0.0020%  38s
+single random    : masked 72.75%  flagged 27.25% (of which value wrong 0.69%, false flag 26.56%)  silent value change 0.000%  silent decision flip 0.0000%  47s
+p=1e-06 true_0_2  : faults/inst   0.61  flagged 20.965%  decision flips after recompute  0.000%
+p=1e-06 true_5_6  : faults/inst   0.61  flagged 20.790%  decision flips after recompute  0.000%
+p=1e-06 decoy_7_10: faults/inst   0.61  flagged 20.355%  decision flips after recompute  0.000%
+p=1e-06 random    : faults/inst   0.61  flagged 15.295%  decision flips after recompute  0.000%
+p=1e-05 true_0_2  : faults/inst   6.12  flagged 90.325%  decision flips after recompute  0.000%
+p=1e-05 true_5_6  : faults/inst   6.12  flagged 90.070%  decision flips after recompute  0.000%
+p=1e-05 decoy_7_10: faults/inst   6.12  flagged 89.870%  decision flips after recompute  0.005%
+p=1e-05 random    : faults/inst   6.12  flagged 80.625%  decision flips after recompute  0.000%
+p=0.0001 true_0_2  : faults/inst  61.31  flagged 99.975%  decision flips after recompute  0.000%
+p=0.0001 true_5_6  : faults/inst  61.31  flagged 99.975%  decision flips after recompute  0.005%
+p=0.0001 decoy_7_10: faults/inst  61.31  flagged 99.975%  decision flips after recompute  0.010%
+p=0.0001 random    : faults/inst  61.31  flagged 99.975%  decision flips after recompute  0.000%
+e2e p=1e-07 lam=0.5: lost      0 ppm  verifications/read   1.00  host recomputes/read  17.46
+e2e p=1e-07 lam=2.0: lost      0 ppm  verifications/read   1.00  host recomputes/read  17.46
+e2e p=1e-06 lam=0.5: lost      0 ppm  verifications/read   1.00  host recomputes/read 158.99
+e2e p=1e-06 lam=2.0: lost      0 ppm  verifications/read   1.00  host recomputes/read 158.99
+e2e p=1e-05 lam=0.5: lost      0 ppm  verifications/read   1.00  host recomputes/read 822.56
+e2e p=1e-05 lam=2.0: lost      0 ppm  verifications/read   1.00  host recomputes/read 822.56
+e2e p=0.0001 lam=0.5: lost      4 ppm  verifications/read   1.01  host recomputes/read 1010.85
+e2e p=0.0001 lam=2.0: lost     27 ppm  verifications/read   1.01  host recomputes/read 1010.85
+total 91.23580574989319

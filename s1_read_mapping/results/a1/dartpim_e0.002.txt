@@ -1,0 +1,19 @@
+166399 candidates; filter and all second-stage netlists exact on every window; 292s
+fault-free: correct 99.3980%, equal-score repeat 0.5670%, worse 0.0000%
+lin      p=1.0e-06 none  : lost      10  worse     40  tie    10 ppm  re-scores/read 0.000  304s
+lin      p=1.0e-06 CONS1 : lost      10  worse      0  tie    10 ppm  re-scores/read 0.015  305s
+lin      p=7.6e-06 none  : lost     110  worse    170  tie   260 ppm  re-scores/read 0.000  315s
+lin      p=7.6e-06 CONS1 : lost     110  worse     50  tie    60 ppm  re-scores/read 0.108  316s
+lin      p=1.0e-05 none  : lost     230  worse    220  tie   300 ppm  re-scores/read 0.000  327s
+lin      p=1.0e-05 CONS1 : lost     230  worse     80  tie    70 ppm  re-scores/read 0.136  327s
+lin      p=1.0e-04 none  : lost   10000  worse  11860  tie  1050 ppm  re-scores/read 0.000  342s
+lin      p=1.0e-04 CONS1 : lost   10000  worse   5180  tie   580 ppm  re-scores/read 0.481  343s
+gotoh    p=1.0e-06 none  : lost      10  worse     40  tie    60 ppm  re-scores/read 0.000  364s
+gotoh    p=1.0e-06 CONS1 : lost      10  worse     30  tie    30 ppm  re-scores/read 0.016  364s
+gotoh    p=1.0e-05 none  : lost     230  worse    290  tie   360 ppm  re-scores/read 0.000  386s
+gotoh    p=1.0e-05 CONS1 : lost     230  worse    130  tie    70 ppm  re-scores/read 0.134  386s
+gotoh    p=1.0e-04 none  : lost   10000  worse  17100  tie  1020 ppm  re-scores/read 0.000  417s
+gotoh    p=1.0e-04 CONS1 : lost   10000  worse  10350  tie   660 ppm  re-scores/read 0.340  418s
+lin_tmr  p=1.0e-05 none  : lost      50  worse     20  tie    20 ppm  re-scores/read 0.000  452s
+lin_tmr  p=1.0e-04 none  : lost     610  worse    370  tie   420 ppm  re-scores/read 0.000  502s
+total 502.1227469444275

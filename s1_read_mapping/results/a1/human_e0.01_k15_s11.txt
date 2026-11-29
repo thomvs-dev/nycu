@@ -1,0 +1,32 @@
+genome 38037437 bp (non-ACGT 0); reads 20000; candidates 762902 (38.15/read, median 9, p99 295, max 550); filter netlist exact; 127s
+S9 verify-all correct 95.3300% (verif/read 38.15); fault-free filter correct 95.3200% (verif/read 1.39)
+S9 none    p=1.0e-06 rep0: lost     350 ppm  verif/read 1.44  941s
+S9 none    p=1.0e-06 rep1: lost     100 ppm  verif/read 1.44  946s
+S9 none    p=7.6e-06 rep0: lost    1900 ppm  verif/read 1.75  951s
+S9 none    p=7.6e-06 rep1: lost    2450 ppm  verif/read 1.76  956s
+S9 none    p=1.0e-05 rep0: lost    2350 ppm  verif/read 1.87  961s
+S9 none    p=1.0e-05 rep1: lost    2600 ppm  verif/read 1.87  966s
+S9 none    p=1.0e-04 rep0: lost   27400 ppm  verif/read 7.22  974s
+S9 none    p=1.0e-04 rep1: lost   27400 ppm  verif/read 7.22  983s
+S9 last10  p=1.0e-05 rep0: lost    1950 ppm  verif/read 1.62  988s
+S9 last10  p=1.0e-05 rep1: lost    2600 ppm  verif/read 1.62  994s
+S9 last10  p=1.0e-04 rep0: lost   29200 ppm  verif/read 4.43  1004s
+S9 last10  p=1.0e-04 rep1: lost   28000 ppm  verif/read 4.41  1013s
+S9 tmr_all p=1.0e-05 rep0: lost     200 ppm  verif/read 1.41  1034s
+S9 tmr_all p=1.0e-05 rep1: lost     100 ppm  verif/read 1.41  1054s
+S9 tmr_all p=1.0e-04 rep0: lost    2300 ppm  verif/read 1.87  1085s
+S9 tmr_all p=1.0e-04 rep1: lost    1850 ppm  verif/read 1.87  1117s
+S10 fault-free two-stage: correct 95.3200%, equal-score repeat 4.5300%
+S10 p=1.0e-06 none : lost     500  worse    750  tie   450 ppm  host re-scores/read 0.000  1627s
+S10 p=1.0e-06 CONS : lost     450  worse    300  tie   300 ppm  host re-scores/read 0.052  1627s
+S10 p=1.0e-06 ALL  : lost     150  worse      0  tie     0 ppm  host re-scores/read 1.439  1627s
+S10 p=7.6e-06 none : lost    5050  worse   6000  tie  5350 ppm  host re-scores/read 0.000  1648s
+S10 p=7.6e-06 CONS : lost    3250  worse   3400  tie  4100 ppm  host re-scores/read 0.386  1648s
+S10 p=7.6e-06 ALL  : lost    1700  worse      0  tie    50 ppm  host re-scores/read 1.763  1648s
+S10 p=1.0e-05 none : lost    6050  worse   7800  tie  6100 ppm  host re-scores/read 0.000  1665s
+S10 p=1.0e-05 CONS : lost    3450  worse   3900  tie  4450 ppm  host re-scores/read 0.494  1665s
+S10 p=1.0e-05 ALL  : lost    1700  worse      0  tie     0 ppm  host re-scores/read 1.875  1665s
+S10 p=1.0e-04 none : lost   26350  worse 216550  tie 11550 ppm  host re-scores/read 0.000  1703s
+S10 p=1.0e-04 CONS : lost   19550  worse 147000  tie 12050 ppm  host re-scores/read 2.679  1703s
+S10 p=1.0e-04 ALL  : lost   24700  worse    500  tie   700 ppm  host re-scores/read 7.233  1703s
+total 1703.3946030139923

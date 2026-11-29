@@ -1,0 +1,32 @@
+chr21: 784481 candidates (39.22/read); checked netlist exact, no false flags fault-free; fault-free correct 95.1000%; 1039s
+p=1.0e-06 none     none   rep0 x1.00: lost      0 ppm  verif/read 1.53  host filter recomputes/read 0.00  flagged 0.0%  1044s
+p=1.0e-06 none     none   rep1 x1.00: lost      0 ppm  verif/read 1.53  host filter recomputes/read 0.00  flagged 0.0%  1049s
+p=1.0e-06 last10   none   rep0 x1.14: lost      0 ppm  verif/read 1.51  host filter recomputes/read 0.00  flagged 0.0%  1054s
+p=1.0e-06 last10   none   rep1 x1.14: lost     50 ppm  verif/read 1.51  host filter recomputes/read 0.00  flagged 0.0%  1060s
+p=1.0e-06 tmr_all  none   rep0 x3.10: lost      0 ppm  verif/read 1.48  host filter recomputes/read 0.00  flagged 0.0%  1081s
+p=1.0e-06 tmr_all  none   rep1 x3.10: lost      0 ppm  verif/read 1.49  host filter recomputes/read 0.00  flagged 0.0%  1102s
+p=1.0e-06 check    band10 rep0 x1.44: lost      0 ppm  verif/read 1.53  host filter recomputes/read 0.20  flagged 16.8%  1109s
+p=1.0e-06 check    all    rep0 x1.44: lost      0 ppm  verif/read 1.48  host filter recomputes/read 6.61  flagged 16.8%  1109s
+p=1.0e-06 check    band10 rep1 x1.44: lost      0 ppm  verif/read 1.53  host filter recomputes/read 0.20  flagged 16.8%  1117s
+p=1.0e-06 check    all    rep1 x1.44: lost      0 ppm  verif/read 1.48  host filter recomputes/read 6.58  flagged 16.8%  1117s
+p=1.0e-05 none     none   rep0 x1.00: lost    100 ppm  verif/read 1.99  host filter recomputes/read 0.00  flagged 0.0%  1123s
+p=1.0e-05 none     none   rep1 x1.00: lost    250 ppm  verif/read 1.98  host filter recomputes/read 0.00  flagged 0.0%  1128s
+p=1.0e-05 last10   none   rep0 x1.14: lost    100 ppm  verif/read 1.73  host filter recomputes/read 0.00  flagged 0.0%  1134s
+p=1.0e-05 last10   none   rep1 x1.14: lost     50 ppm  verif/read 1.73  host filter recomputes/read 0.00  flagged 0.0%  1140s
+p=1.0e-05 tmr_all  none   rep0 x3.10: lost    100 ppm  verif/read 1.50  host filter recomputes/read 0.00  flagged 0.0%  1162s
+p=1.0e-05 tmr_all  none   rep1 x3.10: lost      0 ppm  verif/read 1.50  host filter recomputes/read 0.00  flagged 0.0%  1183s
+p=1.0e-05 check    band10 rep0 x1.44: lost     50 ppm  verif/read 1.99  host filter recomputes/read 1.50  flagged 83.9%  1190s
+p=1.0e-05 check    all    rep0 x1.44: lost     50 ppm  verif/read 1.48  host filter recomputes/read 32.91  flagged 83.9%  1191s
+p=1.0e-05 check    band10 rep1 x1.44: lost      0 ppm  verif/read 2.01  host filter recomputes/read 1.51  flagged 84.0%  1199s
+p=1.0e-05 check    all    rep1 x1.44: lost      0 ppm  verif/read 1.48  host filter recomputes/read 32.96  flagged 84.0%  1199s
+p=1.0e-04 none     none   rep0 x1.00: lost  10150 ppm  verif/read 7.61  host filter recomputes/read 0.00  flagged 0.0%  1207s
+p=1.0e-04 none     none   rep1 x1.00: lost  10000 ppm  verif/read 7.60  host filter recomputes/read 0.00  flagged 0.0%  1217s
+p=1.0e-04 last10   none   rep0 x1.14: lost   9350 ppm  verif/read 4.73  host filter recomputes/read 0.00  flagged 0.0%  1227s
+p=1.0e-04 last10   none   rep1 x1.14: lost   9450 ppm  verif/read 4.72  host filter recomputes/read 0.00  flagged 0.0%  1237s
+p=1.0e-04 tmr_all  none   rep0 x3.10: lost    700 ppm  verif/read 2.01  host filter recomputes/read 0.00  flagged 0.0%  1272s
+p=1.0e-04 tmr_all  none   rep1 x3.10: lost    650 ppm  verif/read 2.00  host filter recomputes/read 0.00  flagged 0.0%  1306s
+p=1.0e-04 check    band10 rep0 x1.44: lost    150 ppm  verif/read 7.68  host filter recomputes/read 8.71  flagged 100.0%  1320s
+p=1.0e-04 check    all    rep0 x1.44: lost      0 ppm  verif/read 1.48  host filter recomputes/read 39.22  flagged 100.0%  1320s
+p=1.0e-04 check    band10 rep1 x1.44: lost    350 ppm  verif/read 7.69  host filter recomputes/read 8.74  flagged 100.0%  1334s
+p=1.0e-04 check    all    rep1 x1.44: lost      0 ppm  verif/read 1.48  host filter recomputes/read 39.22  flagged 100.0%  1334s
+total 1334.2511641979218

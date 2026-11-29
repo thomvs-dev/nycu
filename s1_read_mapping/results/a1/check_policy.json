@@ -1,0 +1,662 @@
+[
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "none",
+  "policy": "none",
+  "gates_x": 1.0,
+  "loss_ppm": 3.1952140892159053,
+  "verif": 1.7061218047859108,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "last10",
+  "policy": "none",
+  "gates_x": 1.1204296632927082,
+  "loss_ppm": 2.372553407131481,
+  "verif": 1.1241226274465927,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "tmr_all",
+  "policy": "none",
+  "gates_x": 3.107490939137293,
+  "loss_ppm": 0.2198149342529583,
+  "verif": 1.0339997801850656,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "all",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.0048749999999997,
+  "host_recompute": 158.99052167118583
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band8",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.005923156911007857,
+  "verif": 1.353749994076843,
+  "host_recompute": 1.3408775298461295
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band10",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.3537499999999998,
+  "host_recompute": 2.972627535769287
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band15",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.3537499999999998,
+  "host_recompute": 158.4323775357693
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "all",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.0047499999999998,
+  "host_recompute": 154.19786905413764
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band8",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.019085727824358655,
+  "verif": 1.1298749809142719,
+  "host_recompute": 1.2376278496966027
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band10",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.1298749999999997,
+  "host_recompute": 2.65650286878233
+ },
+ {
+  "p": 1e-06,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band15",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.1298749999999997,
+  "host_recompute": 153.86737786878234
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "none",
+  "policy": "none",
+  "gates_x": 1.0,
+  "loss_ppm": 456.4954682779456,
+  "verif": 1.705668504531722,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "last10",
+  "policy": "none",
+  "gates_x": 1.1204296632927082,
+  "loss_ppm": 424.47129909365555,
+  "verif": 1.123700528700906,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "tmr_all",
+  "policy": "none",
+  "gates_x": 3.107490939137293,
+  "loss_ppm": 27.79456193353474,
+  "verif": 1.0339722054380662,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "all",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.0048749999999997,
+  "host_recompute": 158.98994720543809
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band8",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 5.438066465256797,
+  "verif": 1.3537445619335347,
+  "host_recompute": 1.341280740181269
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band10",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.3537499999999998,
+  "host_recompute": 2.9730361782477344
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band15",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.3537499999999998,
+  "host_recompute": 158.43278617824774
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "all",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.0047499999999998,
+  "host_recompute": 154.1986759818731
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band8",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 12.084592145015103,
+  "verif": 1.1298629154078548,
+  "host_recompute": 1.2380280211480363
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band10",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.1298749999999997,
+  "host_recompute": 2.656915105740181
+ },
+ {
+  "p": 1e-06,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band15",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.1298749999999997,
+  "host_recompute": 153.8677901057402
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "none",
+  "policy": "none",
+  "gates_x": 1.0,
+  "loss_ppm": 264.17543074513316,
+  "verif": 7.3322358245692545,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "last10",
+  "policy": "none",
+  "gates_x": 1.1204296632927082,
+  "loss_ppm": 105.51972411251367,
+  "verif": 2.3056444802758875,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "tmr_all",
+  "policy": "none",
+  "gates_x": 3.107490939137293,
+  "loss_ppm": 53.046477037895045,
+  "verif": 1.2894469535229622,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "all",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.0044999999999997,
+  "host_recompute": 822.5608457333526
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band8",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 25.158279915233045,
+  "verif": 7.174724841720084,
+  "host_recompute": 7.293564797033157
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band10",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.020401984915693734,
+  "verif": 7.1747499795980145,
+  "host_recompute": 17.523089934911084
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band15",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 7.1747499999999995,
+  "host_recompute": 815.483339955313
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "all",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.0051249999999998,
+  "host_recompute": 809.7917712193806
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band8",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 2.8615429165624633,
+  "verif": 2.6084971384570834,
+  "host_recompute": 5.6988681525015465
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band10",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.013162570913350796,
+  "verif": 2.608499986837429,
+  "host_recompute": 13.155371000881892
+ },
+ {
+  "p": 1e-05,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band15",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 2.6085,
+  "host_recompute": 807.2904960140445
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "none",
+  "policy": "none",
+  "gates_x": 1.0,
+  "loss_ppm": 4536.4048338368575,
+  "verif": 7.327963595166162,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "last10",
+  "policy": "none",
+  "gates_x": 1.1204296632927082,
+  "loss_ppm": 4245.921450151057,
+  "verif": 2.301504078549849,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "tmr_all",
+  "policy": "none",
+  "gates_x": 3.107490939137293,
+  "loss_ppm": 345.4682779456193,
+  "verif": 1.2891545317220543,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "all",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 1.0044999999999997,
+  "host_recompute": 822.55908081571
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band8",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 279.7583081570997,
+  "verif": 7.174470241691843,
+  "host_recompute": 7.297911555891239
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band10",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 7.854984894259818,
+  "verif": 7.174742145015105,
+  "host_recompute": 17.5276834592145
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band15",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 0.0,
+  "verif": 7.1747499999999995,
+  "host_recompute": 815.4879413141994
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "all",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 1.0051249999999998,
+  "host_recompute": 809.7911093655589
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band8",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 253.47432024169183,
+  "verif": 2.608246525679758,
+  "host_recompute": 5.703032779456193
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band10",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 6.646525679758307,
+  "verif": 2.6084933534743198,
+  "host_recompute": 13.159779607250755
+ },
+ {
+  "p": 1e-05,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band15",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.0,
+  "verif": 2.6085,
+  "host_recompute": 807.2949112537765
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "none",
+  "policy": "none",
+  "gates_x": 1.0,
+  "loss_ppm": 11552.875363616022,
+  "verif": 60.57469712463638,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "last10",
+  "policy": "none",
+  "gates_x": 1.1204296632927082,
+  "loss_ppm": 10257.413818066945,
+  "verif": 14.813742586181933,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "tmr_all",
+  "policy": "none",
+  "gates_x": 3.107490939137293,
+  "loss_ppm": 254.42459821252288,
+  "verif": 4.796370575401788,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "all",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 3.965882616192595,
+  "verif": 1.0058710341173838,
+  "host_recompute": 1010.8467
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band8",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 1724.177010253643,
+  "verif": 59.67727582298975,
+  "host_recompute": 43.03049307780395
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band10",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 308.0666815842471,
+  "verif": 59.67894193331841,
+  "host_recompute": 105.95915918813262
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check",
+  "policy": "band15",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 3.965882616192595,
+  "verif": 59.679246034117384,
+  "host_recompute": 951.1824632889316
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "all",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.719334500414621,
+  "verif": 1.0046242806654995,
+  "host_recompute": 1010.8233499999999
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band8",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 1011.1697576770697,
+  "verif": 14.377613830242325,
+  "host_recompute": 25.57767705401919
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band10",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 104.7154910297079,
+  "verif": 14.37877028450897,
+  "host_recompute": 67.25408350828585
+ },
+ {
+  "p": 0.0001,
+  "lam": 0.5,
+  "net": "check_K10",
+  "policy": "band15",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 0.719334500414621,
+  "verif": 14.378874280665501,
+  "host_recompute": 996.4550625044424
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "none",
+  "policy": "none",
+  "gates_x": 1.0,
+  "loss_ppm": 39158.76132930513,
+  "verif": 60.54709123867069,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "last10",
+  "policy": "none",
+  "gates_x": 1.1204296632927082,
+  "loss_ppm": 36469.1842900302,
+  "verif": 14.78753081570997,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "tmr_all",
+  "policy": "none",
+  "gates_x": 3.107490939137293,
+  "loss_ppm": 3191.993957703927,
+  "verif": 4.793433006042296,
+  "host_recompute": 0.0
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "all",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 27.492447129909365,
+  "verif": 1.0058475075528701,
+  "host_recompute": 1010.8467
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band8",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 7078.398791540786,
+  "verif": 59.67192160120846,
+  "host_recompute": 43.0519006042296
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band10",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 1207.552870090634,
+  "verif": 59.67804244712991,
+  "host_recompute": 105.98502145015105
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check",
+  "policy": "band15",
+  "gates_x": 1.4389166400630975,
+  "loss_ppm": 27.492447129909365,
+  "verif": 59.67922250755287,
+  "host_recompute": 951.209201510574
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "all",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 16.01208459214502,
+  "verif": 1.0046089879154079,
+  "host_recompute": 1010.8233499999999
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band8",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 5625.226586102719,
+  "verif": 14.372999773413898,
+  "host_recompute": 25.598841465256797
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band10",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 812.9909365558912,
+  "verif": 14.378062009063445,
+  "host_recompute": 67.27915370090635
+ },
+ {
+  "p": 0.0001,
+  "lam": 2.0,
+  "net": "check_K10",
+  "policy": "band15",
+  "gates_x": 1.5603697583143978,
+  "loss_ppm": 16.01208459214502,
+  "verif": 14.37885898791541,
+  "host_recompute": 996.4808256797583
+ }
+]

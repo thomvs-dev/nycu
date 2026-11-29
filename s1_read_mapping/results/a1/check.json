@@ -1,0 +1,174 @@
+{
+ "gates": 612990,
+ "overhead": 1.4389166400630975,
+ "single": {
+  "true_0_2": {
+   "masked": 0.62002,
+   "detected": 0.37996,
+   "detected_and_changed": 0.02056,
+   "silent_change": 2e-05,
+   "silent_flip": 0.0,
+   "false_flag": 0.3594,
+   "flips_unprotected_equiv": 2e-05,
+   "silent_flip_in_checker": 0.0
+  },
+  "true_5_6": {
+   "masked": 0.62196,
+   "detected": 0.37786,
+   "detected_and_changed": 0.03357,
+   "silent_change": 0.00018,
+   "silent_flip": 0.0,
+   "false_flag": 0.34429,
+   "flips_unprotected_equiv": 0.01456,
+   "silent_flip_in_checker": 0.0
+  },
+  "decoy_7_10": {
+   "masked": 0.62197,
+   "detected": 0.37786,
+   "detected_and_changed": 0.04287,
+   "silent_change": 0.00017,
+   "silent_flip": 2e-05,
+   "false_flag": 0.33499,
+   "flips_unprotected_equiv": 0.01701,
+   "silent_flip_in_checker": 0.0
+  },
+  "random": {
+   "masked": 0.72748,
+   "detected": 0.27252,
+   "detected_and_changed": 0.00691,
+   "silent_change": 0.0,
+   "silent_flip": 0.0,
+   "false_flag": 0.26561,
+   "flips_unprotected_equiv": 0.00078,
+   "silent_flip_in_checker": 0.0
+  }
+ },
+ "sweep": {
+  "1e-06|true_0_2": {
+   "flip": 0.0,
+   "flagged": 0.20965,
+   "faults": 0.6109
+  },
+  "1e-06|true_5_6": {
+   "flip": 0.0,
+   "flagged": 0.2079,
+   "faults": 0.6109
+  },
+  "1e-06|decoy_7_10": {
+   "flip": 0.0,
+   "flagged": 0.20355,
+   "faults": 0.6109
+  },
+  "1e-06|random": {
+   "flip": 0.0,
+   "flagged": 0.15295,
+   "faults": 0.6109
+  },
+  "1e-05|true_0_2": {
+   "flip": 0.0,
+   "flagged": 0.90325,
+   "faults": 6.12305
+  },
+  "1e-05|true_5_6": {
+   "flip": 0.0,
+   "flagged": 0.9007,
+   "faults": 6.12305
+  },
+  "1e-05|decoy_7_10": {
+   "flip": 5e-05,
+   "flagged": 0.8987,
+   "faults": 6.12305
+  },
+  "1e-05|random": {
+   "flip": 0.0,
+   "flagged": 0.80625,
+   "faults": 6.12305
+  },
+  "0.0001|true_0_2": {
+   "flip": 0.0,
+   "flagged": 0.99975,
+   "faults": 61.3091
+  },
+  "0.0001|true_5_6": {
+   "flip": 5e-05,
+   "flagged": 0.99975,
+   "faults": 61.3091
+  },
+  "0.0001|decoy_7_10": {
+   "flip": 0.0001,
+   "flagged": 0.99975,
+   "faults": 61.3091
+  },
+  "0.0001|random": {
+   "flip": 0.0,
+   "flagged": 0.99975,
+   "faults": 61.3091
+  }
+ },
+ "e2e": [
+  {
+   "p": 1e-07,
+   "lam": 0.5,
+   "T": 6,
+   "loss_ppm": 0.0,
+   "verif": 1.0045,
+   "host_recompute": 17.461489788148423
+  },
+  {
+   "p": 1e-07,
+   "lam": 2.0,
+   "T": 6,
+   "loss_ppm": 0.0,
+   "verif": 1.0045,
+   "host_recompute": 17.46153572507553
+  },
+  {
+   "p": 1e-06,
+   "lam": 0.5,
+   "T": 6,
+   "loss_ppm": 0.0,
+   "verif": 1.004875,
+   "host_recompute": 158.99052167118583
+  },
+  {
+   "p": 1e-06,
+   "lam": 2.0,
+   "T": 6,
+   "loss_ppm": 0.0,
+   "verif": 1.004875,
+   "host_recompute": 158.98994720543809
+  },
+  {
+   "p": 1e-05,
+   "lam": 0.5,
+   "T": 6,
+   "loss_ppm": 0.0,
+   "verif": 1.0045,
+   "host_recompute": 822.5608457333526
+  },
+  {
+   "p": 1e-05,
+   "lam": 2.0,
+   "T": 6,
+   "loss_ppm": 0.0,
+   "verif": 1.0045,
+   "host_recompute": 822.55908081571
+  },
+  {
+   "p": 0.0001,
+   "lam": 0.5,
+   "T": 6,
+   "loss_ppm": 3.9658826161921588,
+   "verif": 1.0058710341173838,
+   "host_recompute": 1010.8467
+  },
+  {
+   "p": 0.0001,
+   "lam": 2.0,
+   "T": 6,
+   "loss_ppm": 27.49244712990633,
+   "verif": 1.0058475075528701,
+   "host_recompute": 1010.8467
+  }
+ ]
+}

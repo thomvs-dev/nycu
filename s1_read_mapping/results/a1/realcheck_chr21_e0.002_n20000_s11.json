@@ -1,0 +1,342 @@
+{
+ "tag": "chr21_e0.002_n20000_s11",
+ "nc": 784481,
+ "gates": {
+  "none": 431521,
+  "last10": 492709,
+  "tmr_all": 1339203,
+  "check": 620561
+ },
+ "runs": [
+  {
+   "p": 1e-06,
+   "net": "none",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 1.0,
+   "lost_ppm": 0.0,
+   "verif": 1.5301,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-06,
+   "net": "none",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 1.0,
+   "lost_ppm": 0.0,
+   "verif": 1.5347,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-06,
+   "net": "last10",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 1.1417961118925846,
+   "lost_ppm": 0.0,
+   "verif": 1.5059,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-06,
+   "net": "last10",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 1.1417961118925846,
+   "lost_ppm": 50.0,
+   "verif": 1.50715,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-06,
+   "net": "tmr_all",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 3.103448036132656,
+   "lost_ppm": 0.0,
+   "verif": 1.48495,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-06,
+   "net": "tmr_all",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 3.103448036132656,
+   "lost_ppm": 0.0,
+   "verif": 1.4851,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-06,
+   "net": "check",
+   "policy": "band10",
+   "rep": 0,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.53185,
+   "host_recompute": 0.1989,
+   "flagged": 0.16841708084708235
+  },
+  {
+   "p": 1e-06,
+   "net": "check",
+   "policy": "all",
+   "rep": 0,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.4832,
+   "host_recompute": 6.606,
+   "flagged": 0.16841708084708235
+  },
+  {
+   "p": 1e-06,
+   "net": "check",
+   "policy": "band10",
+   "rep": 1,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.53245,
+   "host_recompute": 0.1982,
+   "flagged": 0.16771470564615332
+  },
+  {
+   "p": 1e-06,
+   "net": "check",
+   "policy": "all",
+   "rep": 1,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.4832,
+   "host_recompute": 6.57845,
+   "flagged": 0.16771470564615332
+  },
+  {
+   "p": 1e-05,
+   "net": "none",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 1.0,
+   "lost_ppm": 100.0,
+   "verif": 1.99075,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-05,
+   "net": "none",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 1.0,
+   "lost_ppm": 250.0,
+   "verif": 1.9811,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-05,
+   "net": "last10",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 1.1417961118925846,
+   "lost_ppm": 100.0,
+   "verif": 1.72925,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-05,
+   "net": "last10",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 1.1417961118925846,
+   "lost_ppm": 50.0,
+   "verif": 1.72935,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-05,
+   "net": "tmr_all",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 3.103448036132656,
+   "lost_ppm": 100.0,
+   "verif": 1.50315,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-05,
+   "net": "tmr_all",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 3.103448036132656,
+   "lost_ppm": 0.0,
+   "verif": 1.5037,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 1e-05,
+   "net": "check",
+   "policy": "band10",
+   "rep": 0,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 50.0,
+   "verif": 1.98895,
+   "host_recompute": 1.5006,
+   "flagged": 0.8390184083489594
+  },
+  {
+   "p": 1e-05,
+   "net": "check",
+   "policy": "all",
+   "rep": 0,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 50.0,
+   "verif": 1.48325,
+   "host_recompute": 32.9097,
+   "flagged": 0.8390184083489594
+  },
+  {
+   "p": 1e-05,
+   "net": "check",
+   "policy": "band10",
+   "rep": 1,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 2.008,
+   "host_recompute": 1.50675,
+   "flagged": 0.840229400074699
+  },
+  {
+   "p": 1e-05,
+   "net": "check",
+   "policy": "all",
+   "rep": 1,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.4832,
+   "host_recompute": 32.9572,
+   "flagged": 0.840229400074699
+  },
+  {
+   "p": 0.0001,
+   "net": "none",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 1.0,
+   "lost_ppm": 10150.0,
+   "verif": 7.60805,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 0.0001,
+   "net": "none",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 1.0,
+   "lost_ppm": 10000.0,
+   "verif": 7.60245,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 0.0001,
+   "net": "last10",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 1.1417961118925846,
+   "lost_ppm": 9350.0,
+   "verif": 4.72715,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 0.0001,
+   "net": "last10",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 1.1417961118925846,
+   "lost_ppm": 9450.0,
+   "verif": 4.7171,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 0.0001,
+   "net": "tmr_all",
+   "policy": "none",
+   "rep": 0,
+   "gates_x": 3.103448036132656,
+   "lost_ppm": 700.0,
+   "verif": 2.01075,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 0.0001,
+   "net": "tmr_all",
+   "policy": "none",
+   "rep": 1,
+   "gates_x": 3.103448036132656,
+   "lost_ppm": 650.0,
+   "verif": 2.00465,
+   "host_recompute": 0.0,
+   "flagged": 0.0
+  },
+  {
+   "p": 0.0001,
+   "net": "check",
+   "policy": "band10",
+   "rep": 0,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 150.0,
+   "verif": 7.6836,
+   "host_recompute": 8.71045,
+   "flagged": 0.9998087907801464
+  },
+  {
+   "p": 0.0001,
+   "net": "check",
+   "policy": "all",
+   "rep": 0,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.48415,
+   "host_recompute": 39.21655,
+   "flagged": 0.9998087907801464
+  },
+  {
+   "p": 0.0001,
+   "net": "check",
+   "policy": "band10",
+   "rep": 1,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 350.0,
+   "verif": 7.6879,
+   "host_recompute": 8.7363,
+   "flagged": 0.9997973182269552
+  },
+  {
+   "p": 0.0001,
+   "net": "check",
+   "policy": "all",
+   "rep": 1,
+   "gates_x": 1.4380783322248512,
+   "lost_ppm": 0.0,
+   "verif": 1.4842,
+   "host_recompute": 39.2161,
+   "flagged": 0.9997973182269552
+  }
+ ]
+}

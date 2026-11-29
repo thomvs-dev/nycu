@@ -10,6 +10,7 @@ Everything here is simulation, RTL and synthesis. No fabrication.
 |---|---|---|
 | [`trackA_phase3/`](trackA_phase3/) | Grant-free activity detection (AMP, ±1 pilots): digital CIM vs ordinary digital logic. RTL, Yosys synthesis on Nangate45 and Sky130, gate-level power on real AMP traces | **NO-GO**: 0.70–0.93× |
 | [`smartnic_A2/`](smartnic_A2/) | Per-packet GRU intrusion detector on a SmartNIC: digital CIM vs an adder-tree array with a k-entry weight store per multiplier (k = 1–64), batched and unbatched, Nangate45 and Sky130 | **NO-GO**: 1.11× pessimistic, 2.18× optimistic |
+| [`s1_read_mapping/`](s1_read_mapping/) | Gate-level fault injection into in-memory (MAGIC NOR) read mapping: banded edit-distance filter and alignment stage, synthetic workloads, *B. fragilis* and human chr21, TMR and a concurrent error-detection check | In progress (Phase 11): see [`A1_RESULTS.md`](s1_read_mapping/results/a1/A1_RESULTS.md) |
 | [`phase4/`](phase4/) | Four-axis screen of 29 workloads for SRAM / RRAM CIM (energy, non-volatility, density, analog matrix computing) | **NO-GO** for all candidates; yields an RRAM reuse-per-wake criterion |
 | [`docs/Exploration_log.md`](docs/Exploration_log.md) | Every workload tried so far (24 entries), its baseline, numbers and deciding gate | — |
 | [`tools/make_figures.py`](tools/make_figures.py) | Regenerates every figure below from the committed JSON | — |

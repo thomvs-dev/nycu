@@ -1,0 +1,8 @@
+166399 candidates (1.66/read; doc 1.65); filter netlist exact on all windows  52s
+S9 fault-free correct 99.40% (doc 99.40%)
+S9 1e-5 rep0: lost 240 ppm, verif/read 1.04 (doc 200-240 ppm, 1.04)  160s
+S9 1e-5 rep1: lost 200 ppm, verif/read 1.04 (doc 200-240 ppm, 1.04)  162s
+S10/11 none 1e-5: lost 1440 / worse 340 / tie 410 ppm, re-scores/read 0.000  223s
+S10/11 CONS-exact 1e-5: lost 320 / worse 140 / tie 320 ppm, re-scores/read 0.123  223s
+doc: none 1,440 / 340 / 410; CONS-exact 320 / 140, 0.12 re-scores/read
+total 222.74822163581848

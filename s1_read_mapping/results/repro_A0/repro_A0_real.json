@@ -1,0 +1,19 @@
+{
+ "cand_per_read": 1.66399,
+ "s9_lost_ppm_rep0": 240.0,
+ "s9_verif_rep0": 1.04234,
+ "s9_lost_ppm_rep1": 200.0,
+ "s9_verif_rep1": 1.04298,
+ "s10_11_none": {
+  "lost_ppm": 1440,
+  "worse_ppm": 340,
+  "tie_ppm": 410,
+  "rescores_per_read": 0.0
+ },
+ "s10_11_CONS-exact": {
+  "lost_ppm": 320,
+  "worse_ppm": 140,
+  "tie_ppm": 320,
+  "rescores_per_read": 0.12267
+ }
+}

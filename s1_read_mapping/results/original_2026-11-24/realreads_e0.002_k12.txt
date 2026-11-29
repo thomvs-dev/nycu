@@ -1,0 +1,25 @@
+genome 5150703 bp (non-ACGT 0); minimizers 1477896; reads 20000; candidates 719868 (35.99/read); 16s
+netlist exact on all 719868 windows; verification done 940s
+ideal (verify all): correct 99.4400% verif/read 35.99
+fault-free filter : correct 99.4200% verif/read 1.03; true candidates 20004 (1.000/read); decoys 699864
+true-candidate filter distance hist: [12768, 5595, 1353, 229, 40, 8, 1, 0, 1, 0, 1, 0, 0, 0, 0, 8]
+decoy filter distance hist        : [307, 149, 68, 18, 25, 27, 25, 37, 34, 34, 28, 19, 20, 29, 28, 699016]
+none     p=1.0e-06 rep0: correct 99.4200% lost 0 (0 ppm) wrong 0 verif/read 1.06 trueRej 0 decoyAcc 591
+none     p=1.0e-06 rep1: correct 99.4200% lost 1 (50 ppm) wrong 0 verif/read 1.06 trueRej 1 decoyAcc 612
+none     p=7.6e-06 rep0: correct 99.4100% lost 2 (100 ppm) wrong 0 verif/read 1.26 trueRej 2 decoyAcc 4634
+none     p=7.6e-06 rep1: correct 99.4000% lost 4 (200 ppm) wrong 0 verif/read 1.26 trueRej 4 decoyAcc 4564
+none     p=1.0e-05 rep0: correct 99.3700% lost 10 (500 ppm) wrong 0 verif/read 1.33 trueRej 10 decoyAcc 6091
+none     p=1.0e-05 rep1: correct 99.4150% lost 1 (50 ppm) wrong 0 verif/read 1.33 trueRej 2 decoyAcc 5981
+none     p=3.0e-05 rep0: correct 99.3000% lost 24 (1200 ppm) wrong 1 verif/read 1.97 trueRej 25 decoyAcc 18879
+none     p=3.0e-05 rep1: correct 99.2750% lost 29 (1450 ppm) wrong 0 verif/read 1.98 trueRej 30 decoyAcc 18942
+none     p=1.0e-04 rep0: correct 98.2600% lost 233 (11650 ppm) wrong 1 verif/read 4.61 trueRej 237 decoyAcc 71915
+none     p=1.0e-04 rep1: correct 98.2550% lost 234 (11700 ppm) wrong 0 verif/read 4.60 trueRej 235 decoyAcc 71697
+last10   p=1.0e-05 rep0: correct 99.4200% lost 0 (0 ppm) wrong 0 verif/read 1.09 trueRej 0 decoyAcc 1283
+last10   p=1.0e-05 rep1: correct 99.4200% lost 0 (0 ppm) wrong 0 verif/read 1.09 trueRej 0 decoyAcc 1243
+last10   p=1.0e-04 rep0: correct 98.4350% lost 198 (9900 ppm) wrong 3 verif/read 1.95 trueRej 198 decoyAcc 18652
+last10   p=1.0e-04 rep1: correct 98.3600% lost 213 (10650 ppm) wrong 0 verif/read 1.95 trueRej 214 decoyAcc 18564
+tmr_all  p=1.0e-05 rep0: correct 99.4150% lost 1 (50 ppm) wrong 0 verif/read 1.03 trueRej 1 decoyAcc 28
+tmr_all  p=1.0e-05 rep1: correct 99.4100% lost 2 (100 ppm) wrong 0 verif/read 1.03 trueRej 2 decoyAcc 30
+tmr_all  p=1.0e-04 rep0: correct 99.3950% lost 5 (250 ppm) wrong 0 verif/read 1.17 trueRej 5 decoyAcc 2886
+tmr_all  p=1.0e-04 rep1: correct 99.3450% lost 15 (750 ppm) wrong 0 verif/read 1.17 trueRej 15 decoyAcc 2799
+total 1132.81431722641

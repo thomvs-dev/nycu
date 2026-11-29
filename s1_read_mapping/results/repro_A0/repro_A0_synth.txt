@@ -1,0 +1,7 @@
+S4 init-fail single, true 5-6 flipped: 798/100000 = 0.80% (doc 0.80%)  12s
+S5 last-10 TMR, random accepted at 1e-5: 12/20000 = 0.060% (doc 0.06%)  14s
+S6 e2e model 1e-5, lam 0.5, T 6: lost 264 ppm, verif/read 7.33 (doc 264 ppm, 7.3)  40s
+S8 DATE24 periodic 1e-4: averaged score error 12.8%, best-match failure 64%, events/cand 85.2 (doc 12.9%, 64%)  44s
+S7 minfirst: zero-output gates per instance by class (true0-2, true5-6, decoy7-10, random): [250991, 253028, 254066, 271874]  52s
+S7 minfirst_K10: zero-output gates per instance by class (true0-2, true5-6, decoy7-10, random): [280970, 283478, 284920, 305036]  55s
+total 54.631630182266235

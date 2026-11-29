@@ -1,0 +1,43 @@
+166399 candidates, 75s
+fault-free: correct 99.3980%, wrong 0.0000%
+p=1.0e-06 none       lost     30 ppm  worse    30 ppm  tie-repeat   40 ppm  re-scores/read 0.000 extra in-memory affine work   0.0%
+p=1.0e-06 T1-plain   lost     40 ppm  worse    30 ppm  tie-repeat   40 ppm  re-scores/read 1.000 extra in-memory affine work  96.5%
+p=1.0e-06 T1-tmr     lost     30 ppm  worse    30 ppm  tie-repeat   40 ppm  re-scores/read 1.000 extra in-memory affine work 304.2%
+p=1.0e-06 T1-exact   lost     30 ppm  worse    30 ppm  tie-repeat   40 ppm  re-scores/read 1.000 extra in-memory affine work   0.0%
+p=1.0e-06 T2-plain   lost     40 ppm  worse     0 ppm  tie-repeat  100 ppm  re-scores/read 1.012 extra in-memory affine work  97.6%
+p=1.0e-06 T2-tmr     lost     30 ppm  worse     0 ppm  tie-repeat   40 ppm  re-scores/read 1.012 extra in-memory affine work 307.9%
+p=1.0e-06 T2-exact   lost     30 ppm  worse     0 ppm  tie-repeat   40 ppm  re-scores/read 1.012 extra in-memory affine work   0.0%
+p=1.0e-06 CONS-exact lost     10 ppm  worse     0 ppm  tie-repeat   30 ppm  re-scores/read 0.014 extra in-memory affine work   0.0%
+p=1.0e-06 ALL-exact  lost     10 ppm  worse     0 ppm  tie-repeat    0 ppm  re-scores/read 1.037 extra in-memory affine work   0.0%
+p=1.0e-06 fullTMR-both lost      0 ppm  worse     0 ppm  tie-repeat    0 ppm  (3.15x gates in both stages)
+p=7.6e-06 none       lost    990 ppm  worse   320 ppm  tie-repeat  370 ppm  re-scores/read 0.000 extra in-memory affine work   0.0%
+p=7.6e-06 T1-plain   lost   1820 ppm  worse   310 ppm  tie-repeat  370 ppm  re-scores/read 0.999 extra in-memory affine work  96.5%
+p=7.6e-06 T1-tmr     lost   1010 ppm  worse   300 ppm  tie-repeat  370 ppm  re-scores/read 0.999 extra in-memory affine work 304.2%
+p=7.6e-06 T1-exact   lost    990 ppm  worse   300 ppm  tie-repeat  370 ppm  re-scores/read 0.999 extra in-memory affine work   0.0%
+p=7.6e-06 T2-plain   lost   1820 ppm  worse   290 ppm  tie-repeat  600 ppm  re-scores/read 1.011 extra in-memory affine work  97.6%
+p=7.6e-06 T2-tmr     lost   1010 ppm  worse    10 ppm  tie-repeat  400 ppm  re-scores/read 1.011 extra in-memory affine work 307.9%
+p=7.6e-06 T2-exact   lost    990 ppm  worse    10 ppm  tie-repeat  370 ppm  re-scores/read 1.011 extra in-memory affine work   0.0%
+p=7.6e-06 CONS-exact lost    160 ppm  worse   170 ppm  tie-repeat  280 ppm  re-scores/read 0.099 extra in-memory affine work   0.0%
+p=7.6e-06 ALL-exact  lost    110 ppm  worse     0 ppm  tie-repeat    0 ppm  re-scores/read 1.041 extra in-memory affine work   0.0%
+p=7.6e-06 fullTMR-both lost     60 ppm  worse    10 ppm  tie-repeat   40 ppm  (3.15x gates in both stages)
+p=1.0e-05 none       lost   1440 ppm  worse   340 ppm  tie-repeat  410 ppm  re-scores/read 0.000 extra in-memory affine work   0.0%
+p=1.0e-05 T1-plain   lost   2750 ppm  worse   330 ppm  tie-repeat  410 ppm  re-scores/read 0.998 extra in-memory affine work  96.4%
+p=1.0e-05 T1-tmr     lost   1470 ppm  worse   310 ppm  tie-repeat  410 ppm  re-scores/read 0.998 extra in-memory affine work 304.1%
+p=1.0e-05 T1-exact   lost   1440 ppm  worse   310 ppm  tie-repeat  410 ppm  re-scores/read 0.998 extra in-memory affine work   0.0%
+p=1.0e-05 T2-plain   lost   2750 ppm  worse   370 ppm  tie-repeat  690 ppm  re-scores/read 1.011 extra in-memory affine work  97.6%
+p=1.0e-05 T2-tmr     lost   1470 ppm  worse    70 ppm  tie-repeat  410 ppm  re-scores/read 1.011 extra in-memory affine work 307.9%
+p=1.0e-05 T2-exact   lost   1440 ppm  worse    50 ppm  tie-repeat  410 ppm  re-scores/read 1.011 extra in-memory affine work   0.0%
+p=1.0e-05 CONS-exact lost    320 ppm  worse   140 ppm  tie-repeat  320 ppm  re-scores/read 0.123 extra in-memory affine work   0.0%
+p=1.0e-05 ALL-exact  lost    230 ppm  worse     0 ppm  tie-repeat    0 ppm  re-scores/read 1.042 extra in-memory affine work   0.0%
+p=1.0e-05 fullTMR-both lost     90 ppm  worse    20 ppm  tie-repeat   10 ppm  (3.15x gates in both stages)
+p=1.0e-04 none       lost  23440 ppm  worse  8370 ppm  tie-repeat 1240 ppm  re-scores/read 0.000 extra in-memory affine work   0.0%
+p=1.0e-04 T1-plain   lost  37680 ppm  worse  5160 ppm  tie-repeat 1230 ppm  re-scores/read 0.980 extra in-memory affine work  93.8%
+p=1.0e-04 T1-tmr     lost  24280 ppm  worse  2690 ppm  tie-repeat 1240 ppm  re-scores/read 0.982 extra in-memory affine work 296.3%
+p=1.0e-04 T1-exact   lost  24150 ppm  worse  1890 ppm  tie-repeat 1250 ppm  re-scores/read 0.983 extra in-memory affine work   0.0%
+p=1.0e-04 T2-plain   lost  37760 ppm  worse  5130 ppm  tie-repeat 1270 ppm  re-scores/read 1.014 extra in-memory affine work  97.0%
+p=1.0e-04 T2-tmr     lost  24460 ppm  worse  1070 ppm  tie-repeat 1280 ppm  re-scores/read 1.014 extra in-memory affine work 305.9%
+p=1.0e-04 T2-exact   lost  24390 ppm  worse   610 ppm  tie-repeat 1280 ppm  re-scores/read 1.014 extra in-memory affine work   0.0%
+p=1.0e-04 CONS-exact lost  12170 ppm  worse  3650 ppm  tie-repeat 1170 ppm  re-scores/read 0.315 extra in-memory affine work   0.0%
+p=1.0e-04 ALL-exact  lost  10600 ppm  worse    50 ppm  tie-repeat   30 ppm  re-scores/read 1.101 extra in-memory affine work   0.0%
+p=1.0e-04 fullTMR-both lost    790 ppm  worse   440 ppm  tie-repeat  270 ppm  (3.15x gates in both stages)
+total 163.86083030700684

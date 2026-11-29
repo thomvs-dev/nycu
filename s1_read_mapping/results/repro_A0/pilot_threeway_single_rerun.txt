@@ -1,0 +1,5 @@
+single true_0_2: unchanged 0.9724 flip 0/100000 = 0.00e+00 [0.00e+00,3.84e-05] FA 0 FR 0 ff_acc 1.0000
+single true_5_6: unchanged 0.9510 flip 1738/100000 = 1.74e-02 [1.66e-02,1.82e-02] FA 0 FR 1738 ff_acc 1.0000
+single decoy_7_10: unchanged 0.9367 flip 2788/100000 = 2.79e-02 [2.69e-02,2.89e-02] FA 2787 FR 1 ff_acc 0.0006
+single random: unchanged 0.9882 flip 142/100000 = 1.42e-03 [1.20e-03,1.67e-03] FA 142 FR 0 ff_acc 0.0000
+single true_k0: unchanged 0.9737 flip 0/100000 = 0.00e+00 [0.00e+00,3.84e-05] FA 0 FR 0 ff_acc 1.0000

@@ -5,3 +5,9 @@ trackA_phase3/lib/
 *.vvp
 __pycache__/
 *.pyc
+# S1: regenerated netlists, packed inputs, simulator binary, large data
+s1_read_mapping/sim
+s1_read_mapping/data/*.bin
+s1_read_mapping/data/human/
+s1_read_mapping/data/genome/chr21_acgt.fna.gz
+s1_read_mapping/out/

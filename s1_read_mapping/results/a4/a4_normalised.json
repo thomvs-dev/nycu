@@ -1,0 +1,93 @@
+{
+ "ours": {
+  "45 nm systolic 3-bit, SDF-timed": {
+   "E": 6.87e-10,
+   "area": 0.002391,
+   "rate": 5827505.827505829,
+   "E_nJ": [
+    0.687,
+    0.687
+   ],
+   "pJ_per_cell": [
+    0.3523076923076923,
+    0.3523076923076923
+   ],
+   "runs_s_mm2": 2437267180.052626,
+   "GCUPS_mm2": 4752.671001102621
+  },
+  "45 nm systolic 4-bit, SDF-timed": {
+   "E": 9.68e-10,
+   "area": 0.003116,
+   "rate": 5827505.827505829,
+   "E_nJ": [
+    0.968,
+    0.968
+   ],
+   "pJ_per_cell": [
+    0.4964102564102564,
+    0.4964102564102564
+   ],
+   "runs_s_mm2": 1870188006.259894,
+   "GCUPS_mm2": 3646.8666122067925
+  },
+  "7 nm systolic 4-bit, zero-delay..timed": {
+   "E": [
+    2.23e-10,
+    3.42e-10
+   ],
+   "area": 0.000278,
+   "rate": 8547008.547008546,
+   "E_nJ": [
+    0.223,
+    0.342
+   ],
+   "pJ_per_cell": [
+    0.11435897435897438,
+    0.1753846153846154
+   ],
+   "runs_s_mm2": 30744635061.181824,
+   "GCUPS_mm2": 59952.03836930455
+  }
+ },
+ "GenASM": {
+  "E100_nJ": 0.5448648648648649,
+  "scale_to_150_E6": 2.577272727272727,
+  "E150_nJ": 1.404265356265356,
+  "runs_s_mm2_150": 482401244.04998964,
+  "note": "28 nm; assumes 32 GenASM-DC units do the filtering"
+ },
+ "SMX": {
+  "peak_GCUPS_mm2": 3011.7647058823527,
+  "runs_s_mm2_peak": 1544494720.9653091,
+  "runs_s_mm2_tiled": 313725490.1960784,
+  "note": "power given as 0.342 mW in the text (likely a unit error); energy not derivable"
+ },
+ "ISCAS2026_16nm": {
+  "area": 0.48,
+  "P": 0.162,
+  "bps": 4017000000.0,
+  "E_per_150bp_nJ": 6.0492905153099334,
+  "aln_s_mm2_150": 55791666.66666667
+ },
+ "JSSC2025_28nm": {
+  "bp_per_uJ": 239,
+  "area": 5.9,
+  "bps": 151800000.0,
+  "uJ_per_150bp_read": 0.6276150627615062
+ },
+ "DART-PIM": {
+  "uJ_per_read": [
+   53.47043701799486,
+   89.7172236503856
+  ],
+  "vs_JSSC_per_read": [
+   85.19622964867182,
+   142.94944301628107
+  ]
+ },
+ "FPGA": {
+  "Shouji VC709 16 units 100bp E5 (pairs/s)": 666666666.6666667,
+  "HLS Banded-Myers exact filter U250 incl. transfers (pairs/s)": 95100000.0,
+  "HLS Banded-Myers kernel only (pairs/s)": 178800000.0
+ }
+}

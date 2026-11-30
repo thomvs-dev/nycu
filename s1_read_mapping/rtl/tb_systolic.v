@@ -1,8 +1,11 @@
 // Self-checking testbench for bwf_systolic: plays a per-cycle stimulus file and compares every out_valid result,
 // in candidate order, with the integer-reference distances.
 // iverilog -g2012 -DSTIM=\"x.stim\" -DEXP=\"x.exp\" -DNC=<cycles> -DNV=<candidates> tb_systolic.v bwf_systolic.v
-// Gate level: -DGATE -DTOP=bwf_sys plus netlist and cell models; -DSDF=\"f.sdf\" (with -gspecify); -DVCD=\"f.vcd\".
+// -DEXPMAX=7 for the 3-bit top (reference distances saturate at 7). Gate level: -DGATE -DTOP=bwf_sys plus netlist and cell models; -DSDF=\"f.sdf\" (with -gspecify); -DVCD=\"f.vcd\".
 `timescale 1ns/1ps
+`ifndef EXPMAX
+`define EXPMAX 15
+`endif
 `ifndef PERIOD
 `define PERIOD 2.0
 `endif
@@ -34,7 +37,7 @@ module tb;
             rd_in = stim[c][7:2]; rf_in = stim[c][1:0];
             @(negedge clk);
             if (out_valid === 1'b1 && got < `NV) begin
-                if (edist !== exp_d[got]) begin
+                if (edist !== ((exp_d[got] > `EXPMAX) ? `EXPMAX : exp_d[got])) begin
                     if (errs < 10) $display("MISMATCH candidate %0d: dut %0d ref %0d", got, edist, exp_d[got]);
                     errs = errs + 1;
                 end

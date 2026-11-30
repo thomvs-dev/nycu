@@ -1,0 +1,5 @@
+cells 127 stubs [] missing []
+nangate45 bwf_sys3 zero-delay: 300 vectors, 0 mismatches, P = 2.9855 mW, E/run = 522.57 pJ (159 cycles at 1.1 ns)
+cells 127 stubs [] missing []
+nangate45 bwf_sys3 sdf-delay: 300 vectors, 0 mismatches, P = 3.9224 mW, E/run = 686.54 pJ (159 cycles at 1.1 ns)
+SYS3DONE

@@ -14,3 +14,11 @@ module bwf_sys (input clk, input rst, input [5:0] rd_in, input [1:0] rf_in,
                 output out_valid, output [3:0] edist, output accept);
     bwf_systolic s (.clk(clk), .rst(rst), .rd_in(rd_in), .rf_in(rf_in), .out_valid(out_valid), .edist(edist), .accept(accept));
 endmodule
+// 3-bit systolic filter (A3): same accept decisions as the 4-bit version for TH = 6 (values saturate at 7, as in
+// DART-PIM's 3-bit linear WF). edist[3] is tied to 0 so the testbench port width is unchanged.
+module bwf_sys3 (input clk, input rst, input [5:0] rd_in, input [1:0] rf_in,
+                 output out_valid, output [3:0] edist, output accept);
+    wire [2:0] e3;
+    bwf_systolic #(.B(3)) s (.clk(clk), .rst(rst), .rd_in(rd_in), .rf_in(rf_in), .out_valid(out_valid), .edist(e3), .accept(accept));
+    assign edist = {1'b0, e3};
+endmodule

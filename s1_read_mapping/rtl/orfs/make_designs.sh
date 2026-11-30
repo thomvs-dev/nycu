@@ -3,7 +3,7 @@
 FLOW=$1; RTL=$2
 mkdir -p $FLOW/designs/src/bwf && cp $RTL/bwf_filter.v $RTL/bwf_systolic.v $RTL/bwf_tops.v $FLOW/designs/src/bwf/
 # name platform period(ns for nangate45, ps for asap7) utilisation
-for spec in "bwf_u1 nangate45 7.5 40" "bwf_u10 nangate45 16.0 40" "bwf_u1 asap7 5000 40" "bwf_u10 asap7 9500 40" "bwf_sys nangate45 1.1 40" "bwf_sys asap7 750 40"; do
+for spec in "bwf_u1 nangate45 7.5 40" "bwf_u10 nangate45 16.0 40" "bwf_u1 asap7 5000 40" "bwf_u10 asap7 9500 40" "bwf_sys nangate45 1.1 40" "bwf_sys asap7 750 40" "bwf_sys3 nangate45 1.1 40"; do
   set -- $spec; D=$FLOW/designs/$2/$1; mkdir -p $D
   cat > $D/config.mk <<CFG
 export DESIGN_NAME = $1

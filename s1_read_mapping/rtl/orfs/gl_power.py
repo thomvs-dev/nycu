@@ -85,7 +85,7 @@ for delay in MODES:
         subprocess.run(['python3', f'{RTL}/make_systolic_stim.py', VEC, str(NVEC), pre], check=True, capture_output=True)
         nc = sum(1 for _ in open(pre + '.stim'))
         subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', f'-DSTIM="{pre}.stim"',
-                        f'-DEXP="{pre}.exp"', f'-DNC={nc}', f'-DNV={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
+                        f'-DEXP="{pre}.exp"', *(['-DEXPMAX=7'] if DES == 'bwf_sys3' else []), f'-DNC={nc}', f'-DNV={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
                         f'{RTL}/tb_systolic.v', f'{res_dir}/6_final.v', cells], check=True)
     else:
         subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', '-DSEMI=1', '-DFREESTART=1', f'-DU={U}',

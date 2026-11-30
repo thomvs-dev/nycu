@@ -1,0 +1,45 @@
+
+22. Printing statistics.
+
+=== bwf_sys3 ===
+
+   Number of wires:               1808
+   Number of wire bits:           1817
+   Number of public wires:         253
+   Number of public wire bits:     262
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1433
+     AND2_X1                        77
+     AND2_X2                         1
+     AOI21_X1                       65
+     AOI21_X4                        1
+     BUF_X1                         28
+     DFF_X1                        214
+     HA_X1                         160
+     INV_X1                        284
+     INV_X2                          9
+     LOGIC0_X1                       1
+     NAND2_X1                      183
+     NAND2_X2                       44
+     NAND2_X4                       15
+     NAND3_X1                       53
+     NAND3_X2                        6
+     NOR2_X1                        60
+     NOR2_X2                         1
+     NOR3_X1                        15
+     NOR3_X2                         1
+     NOR3_X4                         1
+     OAI21_X1                       99
+     OAI21_X2                       27
+     OAI21_X4                        4
+     OAI221_X1                       6
+     OAI22_X1                        3
+     OR2_X1                         47
+     OR2_X2                          2
+     XNOR2_X1                       26
+
+   Chip area for module '\bwf_sys3': 2386.286000
+     of which used for sequential elements: 967.708000 (40.55%)
+

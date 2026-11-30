@@ -1,0 +1,30 @@
+OpenSTA 3.2.0 28d7a0b512 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13181, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13214, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13247, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13280, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13313, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13346, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 13379, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 14776, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 14809, timing group from output port.
+Warning 1212: /opt/orfs22/flow/objects/asap7/bwf_sys/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_201020.lib line 14842, timing group from output port.
+Warning 198: /opt/orfs22/flow/results/asap7/bwf_sys/base/6_final.v line 2458, module TAPCELL_ASAP7_75t_R not found. Creating black box for PHY_60.
+Warning 198: /opt/orfs22/flow/results/asap7/bwf_sys/base/6_final.v line 9225, module FILLERxp5_ASAP7_75t_R not found. Creating black box for FILLER_0_2.
+Annotated 6642 pin activities.
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           6.259812e-04 5.855374e-05 4.455432e-08 6.845795e-04  23.9%
+Combinational        7.950618e-04 7.144500e-04 3.055707e-07 1.509817e-03  52.8%
+Clock                2.326050e-04 4.350269e-04 1.833033e-08 6.676503e-04  23.3%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.653647e-03 1.208031e-03 3.684535e-07 2.862046e-03 100.0%
+                            57.8%        42.2%         0.0%

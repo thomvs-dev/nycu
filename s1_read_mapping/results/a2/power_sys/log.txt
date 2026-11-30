@@ -1,0 +1,6 @@
+nangate45 bwf_sys zero-delay: 300 vectors, 0 mismatches, P = 3.9790 mW, E/run = 696.45 pJ (159 cycles at 1.1 ns)
+nangate45 bwf_sys sdf-delay: 300 vectors, 0 mismatches, P = 5.5313 mW, E/run = 968.16 pJ (159 cycles at 1.1 ns)
+NGDONE
+asap7 bwf_sys zero-delay: 300 vectors, 0 mismatches, P = 1.8663 mW, E/run = 222.73 pJ (159 cycles at 0.75 ns)
+asap7 bwf_sys sdf-delay: 300 vectors, 35 mismatches, P = 2.8171 mW, E/run = 336.19 pJ (159 cycles at 0.75 ns)
+A7DONE

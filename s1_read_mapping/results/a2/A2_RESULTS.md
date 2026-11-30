@@ -1,4 +1,4 @@
-# Phase 11 A2: digital CMOS baseline for the S1 filter (2026-11-30)
+# Phase 11 A2 / A2b: digital CMOS baseline for the S1 filter (2026-11-30)
 
 All numbers [simulated] unless labelled. Code: `rtl/bwf_filter.v`, `rtl/bwf_tops.v`, `rtl/tb_bwf.v`,
 `rtl/make_vectors.py`, `rtl/orfs/make_designs.sh`, `rtl/orfs/gl_power.py`, `rtl/orfs/add_specify.py`.
@@ -20,8 +20,14 @@ All numbers [simulated] unless labelled. Code: `rtl/bwf_filter.v`, `rtl/bwf_tops
 4. **The ripple design glitches heavily**, so its energy is only bracketed: zero-delay is a lower bound; SDF-timed
    gate-level simulation gives 2.5x more on Nangate45 U = 1 and 20-24x more on ASAP7 U = 1 and Nangate45 U = 10, where
    single nets toggle ~60 times per cycle. Event-driven simulation overstates such glitch storms, and the ASAP7 timed
-   figure (2.2 nJ, above the 45 nm design) is not credible. **A glitch-free systolic (anti-diagonal) version is the
-   proper strongest baseline** and would replace the bracket with one number; not built yet.
+   figure (2.2 nJ, above the 45 nm design) is not credible.
+5. **A2b, glitch-free systolic filter (section 6):** same function, exact, 6-7x the throughput per area of the row
+   design, but not lower energy: the systolic array needs 253 flops instead of 89, and register + clock energy offsets
+   the glitches it removes. Nangate45 SDF-timed **968 pJ per run** (row design 1,124 pJ), zero-delay 696 pJ; ASAP7
+   zero-delay 226 pJ, timed ~340 pJ (approximate, see 6). **Credible strongest-baseline energy: about 0.97-1.1 nJ per
+   filter run at 45 nm and about 0.23-0.34 nJ at 7 nm**; the row design's zero-delay figures (449 / 102 pJ) are a
+   glitch-free idealisation that no design built here reaches. Break-even energy per in-memory NOR, using the timed
+   45 nm figure: **~2.2-2.6 fJ (45 nm), ~0.5-0.8 fJ (7 nm)**; the 0.24-1.0 fJ values are the idealised floor.
 
 ## 1. Design
 `bwf_filter` computes exactly the S1 netlist function (src/netlist.py, "minfirst" cell):
@@ -81,13 +87,48 @@ Area is post-CTS standard-cell area before filler insertion.
   In-memory throughput = parallel crossbar rows / (NOR cycles per instance x cycle time) is A3's job.
 
 ## 5. Caveats and open items
-1. Glitch energy is bracketed, not pinned (see Summary 4). Building the glitch-free systolic filter would remove the
-   bracket and give the strongest digital baseline (project rule: compare against the strongest digital design).
+1. Glitch energy of the row design is bracketed, not pinned (see Summary 4); the systolic design (section 6) gives
+   the credible timed number at 45 nm.
 2. Toolchain is from 2022 (OpenROAD/ORFS), with current OpenSTA for timing and power. Phase 6 used ORFS 26Q3; numbers
    are not cross-checked against that flow.
 3. ASAP7 libraries are the 2022 ORFS versions; ASAP7 is a predictive PDK (no silicon).
 4. Only the filter was synthesised; the affine stage (optional in the plan) was not.
 5. Activity from 300 (U = 1) and 60 (U = 10) real candidate windows; timed runs on 20-60 windows.
 
+## 6. A2b: glitch-free systolic filter (2026-11-30)
+`rtl/bwf_systolic.v`: K = 13 PEs, one per band diagonal; cell (i, j) computed by PE j - i + W at cycle base + i + j
+from registered values only (own value two cycles back = diagonal, neighbours' values one cycle back = up / left).
+Two candidates interleaved on alternate cycles, so every PE does useful work each cycle. Read entries (base, min(i,7),
+last-row flag) shift up the PEs, reference bases shift down; row-0 and column-0 boundaries come from the min(i,7)
+tag; the last-row minimum travels along a min chain. One candidate per N = L + W = 156 cycles. Free start and free
+end only (the real-read filter). Stimulus from `rtl/make_systolic_stim.py`; testbench `rtl/tb_systolic.v`.
+RTL: 0 mismatches on 3,200 vectors (1,200 synthetic, 2,000 real windows). Routed Nangate45 netlist: 0 mismatches on
+300 real windows, zero-delay and SDF-timed.
+
+| Platform | Area (post-CTS) | Clock (met) | Cycles/run | Runs/s per unit | Runs/s per mm² | E/run zero-delay | E/run SDF-timed |
+|---|---|---|---|---|---|---|---|
+| Nangate45 | 3,116 µm² | 1.1 ns (909 MHz; path 1.06 ns) | 156 (159 with fill/drain) | 5.8 M | 1.9 G | 696 pJ | **968 pJ** |
+| ASAP7 | 278 µm² | 750 ps (1.33 GHz) | 156 (159) | 8.5 M | 31 G | 226 pJ | ~342 pJ (74 of 300 mismatches) |
+
+Energy breakdown per run, Nangate45 [simulated]: systolic zero-delay = sequential 316 + combinational 271 + clock 110
+(+ leakage 12) pJ; timed: combinational 538 pJ (glitch ratio 1.39 on the whole design). Row design zero-delay =
+110 + 280 + 59 (+ 91) pJ, timed combinational 944 pJ. Flops: 253 (systolic) vs 89 (row).
+
+ASAP7 timed simulation: 25% of candidates mismatch although OpenSTA (with routed SPEF) reports setup and hold met
+(hold re-closed with HOLD_SLACK_MARGIN = 30 ps: +12.6 ps). The likely cause is the simulation, not the netlist:
+Icarus applies cell delays but not the ASAP7 interconnect delays (up to 145 ps; 264 nets above 5 ps), so short
+register-to-register paths race; `-ginterconnect` made it worse (48 of 60). The ASAP7 timed energy is therefore
+approximate (zero-delay x ~1.5, close to the clean Nangate45 ratio of 1.39). Nangate45 interconnect delays are below
+1 ps and its timed runs are clean.
+
+Which design is "strongest" depends on the metric: for energy per run the row design is as good or better at both
+nodes once glitches are counted (968 vs 1,124 pJ at 45 nm timed; ASAP7 row zero-delay 102 pJ is the lowest number but
+unreachable with that ripple); for throughput per area the systolic design is 6-7x better. The in-memory comparison
+(A3/A5) should use the systolic timed energy as the credible digital figure and the row zero-delay energy as an
+optimistic digital floor.
+
 Note on `power/log_u1.txt`: its ASAP7 U = 1 SDF line (430 mismatches) is from the run before the ps-to-ns SDF fix and
 is superseded by the 60-vector run in `log_u10.txt` / `power_asap7_bwf_u1.json` (0 mismatches).
+
+`power_sys/log.txt` holds the ASAP7 systolic run before the hold re-closure (35 mismatches); the final ASAP7 numbers
+(after HOLD_SLACK_MARGIN = 30) are in `power_sys/power_asap7_bwf_sys.json` (zero-delay 226 pJ, timed 342 pJ, 74 mismatches).

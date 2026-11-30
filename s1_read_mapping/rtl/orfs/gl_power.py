@@ -80,9 +80,17 @@ for delay in MODES:
     vcd = f'{OUT}/{PLAT}_{DES}_{delay}.vcd'
     exe = f'{OUT}/tb_{PLAT}_{DES}_{delay}.vvp'
     extra = ['-gspecify', f'-DSDF="{sdf}"'] if delay == 'sdf' else []
-    subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', '-DSEMI=1', '-DFREESTART=1', f'-DU={U}',
-                    f'-DVEC="{VEC}"', f'-DN={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
-                    f'{RTL}/tb_bwf.v', f'{res_dir}/6_final.v', cells], check=True)
+    if DES.startswith('bwf_sys'):           # systolic filter: per-cycle stimulus (cycles per run include fill/drain)
+        pre = f'{OUT}/stim_{NVEC}'
+        subprocess.run(['python3', f'{RTL}/make_systolic_stim.py', VEC, str(NVEC), pre], check=True, capture_output=True)
+        nc = sum(1 for _ in open(pre + '.stim'))
+        subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', f'-DSTIM="{pre}.stim"',
+                        f'-DEXP="{pre}.exp"', f'-DNC={nc}', f'-DNV={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
+                        f'{RTL}/tb_systolic.v', f'{res_dir}/6_final.v', cells], check=True)
+    else:
+        subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', '-DSEMI=1', '-DFREESTART=1', f'-DU={U}',
+                        f'-DVEC="{VEC}"', f'-DN={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
+                        f'{RTL}/tb_bwf.v', f'{res_dir}/6_final.v', cells], check=True)
     sim = subprocess.run([f'{EDA}/vvp', '-n', exe], capture_output=True, text=True).stdout
     m = re.search(r'RESULT vectors (\d+) mismatches (\d+) .* cycles (\d+)', sim)
     nvec, mism, cycles = int(m.group(1)), int(m.group(2)), int(m.group(3))

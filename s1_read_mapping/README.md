@@ -59,6 +59,22 @@ python3 rtl/orfs/gl_power.py <ORFS>/flow nangate45 bwf_u1 7.7 1 $PWD/rtl/vec_rea
 ```
 Results and toolchain notes: `results/a2/A2_RESULTS.md`.
 
+## Energy model, published hardware, crossover (A3-A5)
+```
+python3 src/a3_activity.py 2000                   # gate counts, switching activity, 3-bit exactness -> results/a3/activity.json
+python3 rtl/orfs/gl_power.py <ORFS>/flow nangate45 bwf_sys3 1.1 1 $PWD/rtl/vec_real_semi_300.hex 300 results/a3/power_sys3
+python3 src/a3_model.py                           # in-memory vs digital energy, throughput, endurance -> results/a3/model.json
+python3 src/a4_normalise.py                       # published digital hardware on this filter task -> results/a4/a4_normalised.json
+PLIST=3e-6,3e-5,3e-4,1e-3 OUTSFX=_a5 python3 src/exp_real_check.py bfragilis 100000 0.002
+PLIST=3e-6,3e-5,3e-4,1e-3 OUTSFX=_a5 python3 src/exp_real_check.py chr21 20000 0.002
+cp out/realcheck_*_a5.json results/a5/
+python3 src/a5_crossover.py                       # break-even per error rate, 50 ppm target (pass 10 for 10 ppm)
+python3 src/a5_plot.py                            # results/a5/fig_crossover.{png,pdf}
+```
+`bwf_sys3` (3-bit systolic filter) needs its ORFS run first (`make_designs.sh` adds it). The `exp_real_check.py` runs
+need the checked netlists from the Build section and, for chr21, `src/get_chr21.py`. Reports: `results/a3/A3_RESULTS.md`,
+`results/a4/A4_RESULTS.md`, `results/a5/A5_RESULTS.md`.
+
 ## Files
 - `src/netlist.py` filter netlist generator (cells, variants, TMR, check), `src/affine.py` / `src/affine_param.py` second stage
 - `src/sim.c` bit-parallel simulator, 512 instances per pass, fault modes 0-7 (see header)

@@ -58,7 +58,7 @@ per gate. DART-PIM counts 2.0 per gate (509,883 switches) [lit].
 | SOT-MRAM with VCMA IMC unit, IEEE TED 2023 (28 nm, compact model) | 2.804 fJ/bit write, 0.8 ns | simulated (device) |
 | HfO2 RRAM kb arrays with on-the-fly switch detection, IRPS 2018 | programming "down to single pJ" | measured |
 | Bende et al., VLSID 2024 (1T1R TaOx, 180 nm, 8x4, ms ramps) | OR gate: init ~0.7-3.9 uJ, exec 8-3,531 nJ; split 85% init / 14.8% exec / 0.2% read | measured (lab) |
-| Lv et al., npj Unconv. Comput. 2024 (MTJ CRAM) | no energy reported; 1 ms logic pulses; NAND gate error 7.6e-3 measured | measured |
+| Lv et al., npj Unconv. Comput. 2024 (MTJ CRAM) | no energy reported; 1 ms logic pulses; NAND accuracy 99.4% mean, 99.0% worst (error ~6e-3) measured; modelled per-gate error 7.6e-3 (TMR ~109%), 2.1e-4 (200%), 7.6e-6 (300%) | measured / modelled |
 | Neuner et al., Adv. Electron. Mater. 2026 (review) | MAGIC on VCM: >500 us-4 ms pulses, max 50 demonstrated cycles; RRAM endurance 1e6-1e12, MRAM ~1e15 | review |
 
 Both measurement papers say initialisation dominates; every simulated gate figure that includes it lands at

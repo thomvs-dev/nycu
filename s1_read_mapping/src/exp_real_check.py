@@ -9,6 +9,9 @@ from realreads import *
 
 GEN = sys.argv[1]; NREADS = int(sys.argv[2]); E = float(sys.argv[3])
 RSEED = int(sys.argv[4]) if len(sys.argv) > 4 else 11
+import os
+PLIST = [float(x) for x in os.environ.get('PLIST', '1e-6,1e-5,1e-4').split(',')]
+OUTSFX = os.environ.get('OUTSFX', '')
 path = {'bfragilis': 'data/genome/bfragilis.fna.gz', 'chr21': 'data/genome/chr21_acgt.fna.gz'}[GEN]
 tag = f"{GEN}_e{E}_n{NREADS}_s{RSEED}"
 t0 = time.time()
@@ -27,7 +30,7 @@ ff = map_reads(rows, fref, vdist, truth, NREADS)
 print(f"{GEN}: {nc} candidates ({nc/NREADS:.2f}/read); checked netlist exact, no false flags fault-free; "
       f"fault-free correct {ff['correct'].mean():.4%}; {time.time()-t0:.0f}s", flush=True)
 res = dict(tag=tag, nc=nc, gates=G, runs=[])
-for p in [1e-6, 1e-5, 1e-4]:
+for p in PLIST:
     for net in NETS:
         for rep in range(2):
             r = run_filter(NETS[net], xp, nc, 1, p, 100 + rep)
@@ -42,5 +45,5 @@ for p in [1e-6, 1e-5, 1e-4]:
                 res['runs'].append(row)
                 print(f"p={p:7.1e} {net:8s} {pol:6s} rep{rep} x{row['gates_x']:.2f}: lost {row['lost_ppm']:6.0f} ppm  verif/read {row['verif']:.2f}  "
                       f"host filter recomputes/read {row['host_recompute']:.2f}  flagged {row['flagged']:.1%}  {time.time()-t0:.0f}s", flush=True)
-json.dump(res, open(f'out/realcheck_{tag}.json', 'w'), indent=1)
+json.dump(res, open(f'out/realcheck_{tag}{OUTSFX}.json', 'w'), indent=1)
 print('total', time.time() - t0)

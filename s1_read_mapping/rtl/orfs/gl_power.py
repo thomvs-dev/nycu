@@ -80,7 +80,11 @@ for delay in MODES:
     vcd = f'{OUT}/{PLAT}_{DES}_{delay}.vcd'
     exe = f'{OUT}/tb_{PLAT}_{DES}_{delay}.vvp'
     extra = ['-gspecify', f'-DSDF="{sdf}"'] if delay == 'sdf' else []
-    if DES.startswith('bwf_sys'):           # systolic filter: per-cycle stimulus (cycles per run include fill/drain)
+    if DES == 'bwf_sys3e':                  # early-reject systolic: closed-loop controller testbench (A7b)
+        subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', f'-DVEC="{VEC}"', f'-DN={NVEC}',
+                        *(['-DNOKILL'] if os.environ.get('NOKILL') else []), f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
+                        f'{RTL}/tb_systolic_early.v', f'{res_dir}/6_final.v', cells], check=True)
+    elif DES.startswith('bwf_sys'):           # systolic filter: per-cycle stimulus (cycles per run include fill/drain)
         pre = f'{OUT}/stim_{NVEC}'
         subprocess.run(['python3', f'{RTL}/make_systolic_stim.py', VEC, str(NVEC), pre], check=True, capture_output=True)
         nc = sum(1 for _ in open(pre + '.stim'))
@@ -111,7 +115,7 @@ for delay in MODES:
     cyc_per_run = cycles / nvec
     t_clk = PER * 1e-9                       # tb PERIOD is given in ns on both platforms
     e_run = ptot * t_clk * cyc_per_run
-    summary[delay] = dict(vectors=nvec, mismatches=mism, cycles_per_run=cyc_per_run, power_W=ptot,
+    summary[delay + ('_nokill' if os.environ.get('NOKILL') else '')] = dict(vectors=nvec, mismatches=mism, cycles_per_run=cyc_per_run, power_W=ptot,
                           groups_W=groups, energy_per_run_J=e_run, leakage_W=groups['Total'][2])
     os.remove(vcd)
     print(f'{PLAT} {DES} {delay}-delay: {nvec} vectors, {mism} mismatches, P = {ptot*1e3:.4f} mW, '

@@ -17,7 +17,7 @@
 // base_n = s + 2 N m + W; read entry i (i = 0..N-1) at PE 0 in cycle base_n + 2 i - W;
 // reference base ref[j-1] (j = 1..N) at PE K-1 in cycle base_n + 2 j - W.
 module bwf_systolic #(
-    parameter L = 150, parameter W = 6, parameter B = 4, parameter TH = 6
+    parameter L = 150, parameter W = 6, parameter B = 4, parameter TH = 6, parameter EARLY = 0
 ) (
     input  wire         clk,
     input  wire         rst,
@@ -25,7 +25,9 @@ module bwf_systolic #(
     input  wire [1:0]   rf_in,      // reference base for PE K-1 this cycle
     output reg          out_valid,
     output reg  [B-1:0] edist,
-    output wire         accept
+    output wire         accept,
+    output reg          kill_e,     // EARLY: cut of the slot whose cells sit on even diagonals this cycle all > TH
+    output reg          kill_o      // EARLY: same for the slot on odd diagonals (both registered, 1-cycle latency)
 );
     localparam K = 2 * W + 1;
     localparam [B-1:0] SAT = {B{1'b1}};
@@ -71,6 +73,28 @@ module bwf_systolic #(
             end
         end
     endgenerate
+
+    // Early rejection (A7, EARLY = 1). Each slot's cells at cycle c lie on one diagonal parity (i + j = c - base) and
+    // at c - 1 on the other (i + j = c - base - 1). Every monotone path in the band must cross i + j in {T - 1, T}
+    // (steps add 1 or 2 to i + j), and cell values never decrease along a path, so if all K cells of that two-cycle cut
+    // exceed TH the final distance does too. The controller accepts the flag only for W + 1 <= T <= 2L - W - 4.
+    wire [K-1:0] big_now;
+    reg  [K-1:0] big_prev;
+    wire [K-1:0] cut_e, cut_o;
+    generate
+        for (k = 0; k < K; k = k + 1) begin : ebig
+            assign big_now[k] = (val[k] > TH);
+            if (((k - W) % 2) == 0) begin : gev
+                assign cut_e[k] = big_now[k]; assign cut_o[k] = big_prev[k];
+            end else begin : god
+                assign cut_e[k] = big_prev[k]; assign cut_o[k] = big_now[k];
+            end
+        end
+    endgenerate
+    always @(posedge clk) begin
+        if (rst || !EARLY) begin big_prev <= {K{1'b0}}; kill_e <= 1'b0; kill_o <= 1'b0; end
+        else begin big_prev <= big_now; kill_e <= &cut_e; kill_o <= &cut_o; end
+    end
 
     integer t;
     always @(posedge clk) begin

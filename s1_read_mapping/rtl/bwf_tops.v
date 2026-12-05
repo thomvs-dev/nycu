@@ -33,3 +33,11 @@ module bwf_u10e (input clk, input rst, input start, input [13:0] ref_init, input
     bwf_filter #(.SEMI(1), .FREESTART(1), .U(10), .EARLY(1)) f (.clk(clk), .rst(rst), .start(start), .ref_init(ref_init),
         .rd_bases(rd_bases), .rf_bases(rf_bases), .done(done), .edist(edist), .accept(accept));
 endmodule
+// Early-rejection 3-bit systolic filter (A7b): kill_e / kill_o tell the controller to swap a slot's candidate.
+module bwf_sys3e (input clk, input rst, input [5:0] rd_in, input [1:0] rf_in,
+                  output out_valid, output [3:0] edist, output accept, output kill_e, output kill_o);
+    wire [2:0] e3;
+    bwf_systolic #(.B(3), .EARLY(1)) s (.clk(clk), .rst(rst), .rd_in(rd_in), .rf_in(rf_in), .out_valid(out_valid),
+        .edist(e3), .accept(accept), .kill_e(kill_e), .kill_o(kill_o));
+    assign edist = {1'b0, e3};
+endmodule

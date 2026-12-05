@@ -1,0 +1,6 @@
+results/a7/power/*.vcd
+results/a7/power/*.sdf
+results/a7/power/*.vvp
+results/a7/power/cells_*.v
+results/a7/power/stim_*
+results/a8/cand_*.npz

@@ -88,7 +88,7 @@ for delay in MODES:
                         f'-DEXP="{pre}.exp"', *(['-DEXPMAX=7'] if DES == 'bwf_sys3' else []), f'-DNC={nc}', f'-DNV={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
                         f'{RTL}/tb_systolic.v', f'{res_dir}/6_final.v', cells], check=True)
     else:
-        subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', '-DSEMI=1', '-DFREESTART=1', f'-DU={U}',
+        subprocess.run([f'{EDA}/iverilog', '-g2012', *extra, '-DGATE', f'-DTOP={DES}', '-DSEMI=1', '-DFREESTART=1', f'-DU={U}', *(['-DEARLY=1'] if DES.endswith('e') else []),
                         f'-DVEC="{VEC}"', f'-DN={NVEC}', f'-DPERIOD={PER}', f'-DVCD="{vcd}"', '-o', exe,
                         f'{RTL}/tb_bwf.v', f'{res_dir}/6_final.v', cells], check=True)
     sim = subprocess.run([f'{EDA}/vvp', '-n', exe], capture_output=True, text=True).stdout

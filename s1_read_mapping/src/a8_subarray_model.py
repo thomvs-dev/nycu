@@ -14,12 +14,26 @@ L, W, TH = 150, 6, 6
 WIN = L + W                                        # reference window bases (g[c-3 : c-3+156])
 OUT = 'results/a8'; os.makedirs(OUT, exist_ok=True)
 
-# ---- filter (A7, Nangate45 post-route, chr21 vectors, SDF-timed) -------------------------------------------------
-P7 = json.load(open('results/a7/power/power_nangate45_bwf_u1e.json'))['sdf']
-E_CYC = P7['energy_per_run_J'] / P7['cycles_per_run']          # J per filter cycle while running
-T_CLK = 7.7e-9                                                  # s, U=1 period used in the gate-level runs
-P8 = json.load(open('results/a7/power/power_nangate45_bwf_u1.json'))
-E_CYC_FULL = P8['sdf']['energy_per_run_J'] / P8['sdf']['cycles_per_run'] if 'sdf' in P8 else None
+# ---- filter (A7, Nangate45 post-route, chr21 vectors) -------------------------------------------------------------
+# FILTER=u1e (default): one DP row per 7.7 ns cycle. FILTER=sys3e: early-reject systolic, two interleaved slots, each
+# slot advances one row per 2 cycles of 1.1 ns; a slot holds a candidate for s + O_SYS rows (fill/kill latency),
+# modelled as two independent half-rate units. DELAY=zero|sdf picks the gate-level energy (default sdf).
+FILTER = os.environ.get('FILTER', 'u1e'); DELAY = os.environ.get('DELAY', 'sdf')
+if FILTER == 'u1e':
+    P7 = json.load(open('results/a7/power/power_nangate45_bwf_u1e.json'))[DELAY]
+    T_CLK, O_ROWS, SLOTS = 7.7e-9, 0, 1
+    E_ROW = P7['energy_per_run_J'] / P7['cycles_per_run']        # J per DP row (one cycle)
+    PF = json.load(open('results/a7/power/power_nangate45_bwf_u1.json'))
+    E_FULL = PF[DELAY]['energy_per_run_J'] if DELAY in PF else None
+else:
+    PS = json.load(open('results/a7/power/power_nangate45_bwf_sys3e.json'))
+    P7 = PS[DELAY]; T_CLK, SLOTS = 2 * 1.1e-9, 2                  # per-slot row time
+    MEAN_S = float(os.environ.get('MEAN_S', '31.69'))            # mean rows of the gate-level vector set (u1e: 63,377 / 2,000)
+    O_ROWS = P7['cycles_per_run'] - MEAN_S - 0.0                  # extra rows per candidate per slot (cycles per cand = s + O)
+    E_ROW = P7['energy_per_run_J'] / P7['cycles_per_run']        # J per (s + O) unit
+    E_FULL = PS.get(DELAY + '_nokill', {}).get('energy_per_run_J')
+E_CYC = E_ROW
+E_CYC_FULL = (E_FULL / 150) if E_FULL else None
 
 # ---- memories: word bits, port occupancy per word (s), energy per bit (lo, hi), activation -----------------------
 # [lit] SRAM 8 KB 0.16 pJ/b (Horowitz ISSCC 2014) .. 0.954 pJ/b macro (Li et al. DATE 2021 Table I)
@@ -71,7 +85,7 @@ def words_needed(pos, s, G):
 
 def simulate(pos, s, mem, nu):
     """discrete-event: candidates sorted by position go to the first free of nu units; one port serves word requests
-    in request-time order (FIFO), DRAM keeps one open row. A unit asks for word 0 when it starts a candidate and for
+    FR-FCFS (row hits first, then oldest), DRAM keeps one open row. A unit asks for word 0 when it starts a candidate and for
     word w+1 when it starts using word w (one word of prefetch); it stalls if a word is late."""
     G, tw, ta, rb = mem['G'], mem['t_word'], mem['t_act'], mem['row_bases']
     rpw = G // 2
@@ -89,14 +103,27 @@ def simulate(pos, s, mem, nu):
         heapq.heappush(ev, (t, seq, k)); seq += 1
 
     for k in range(nu): start(k, 0.0)
-    while ev:
-        t, _, k = heapq.heappop(ev)
+    pend = []                                         # requests already issued, waiting for the port
+    def row_of(k):
+        c, w = st[k][0], st[k][1]
+        return (2 * (pos[c] - 3) - off[c] + w * G) // (2 * rb) if rb else -1
+    while ev or pend:
+        # FR-FCFS: when the port frees up, serve a pending row hit first, else the oldest request
+        while ev and (not pend or ev[0][0] <= port_free):
+            pend.append(heapq.heappop(ev))
+        pend.sort()
+        pick = 0
+        if rb:
+            for q, it in enumerate(pend):
+                if it[0] > port_free and q > 0: break
+                if row_of(it[2]) == open_row: pick = q; break
+        t, _, k = pend.pop(pick)
         c, w, cur_t, cur_row = st[k]
         row_need = max(1, w * rpw - off[c] // 2 - W + 1)
         reach = cur_t + (row_need - cur_row) * T_CLK
         t0 = max(t, port_free)
         if rb:
-            r = (2 * (pos[c] - 3) - off[c] + w * G) // (2 * rb)
+            r = row_of(k)
             if r != open_row: t0 += ta; open_row = r; acts += 1
         ready = t0 + tw; port_free = ready
         if ready > reach: stall += ready - reach; reach = ready
@@ -106,14 +133,14 @@ def simulate(pos, s, mem, nu):
             st[k] = [c, nxt, cur_t, cur_row]
             heapq.heappush(ev, (cur_t, seq, k)); seq += 1
         else:
-            done = cur_t + (s[c] - cur_row + 1) * T_CLK
-            busy += s[c] * T_CLK; end = max(end, done)
+            done = cur_t + (s[c] - cur_row + 1 + O_ROWS) * T_CLK
+            busy += (s[c] + O_ROWS) * T_CLK; end = max(end, done)
             start(k, done)
     return dict(cand=len(pos), makespan_s=end, busy=busy, stall=stall, acts=acts)
 
 
 def energy(s, nw, mem, acts_per_cand, early=True):
-    e_f = np.asarray(s * E_CYC if early else np.full(len(s), L * (E_CYC_FULL or E_CYC)))
+    e_f = np.asarray((s + O_ROWS) * E_CYC if early else np.full(len(s), L * (E_CYC_FULL or E_CYC)))
     e_ref = nw * mem['G'] * np.array(mem['pjb'])[:, None]
     e_read = np.asarray(2 * s * READ_PJB if early else np.full(len(s), 2 * L * READ_PJB))
     e_act = acts_per_cand * mem['act']
@@ -141,7 +168,8 @@ if __name__ == '__main__':
         for B in sorted({100, 1000, nr}):
             if B > nr: continue
             sims = []
-            for nu in [1, 4, 16, 64]:
+            for nf in [1, 4, 16, 64]:
+                nu = nf * SLOTS
                 if name != 'DRAM' and B != nr: continue
                 st = []
                 for b0 in range(0, nr, B):
@@ -149,7 +177,7 @@ if __name__ == '__main__':
                     st.append(simulate(pos[m], s[m], mem, nu))
                 cand = sum(x['cand'] for x in st); mk = sum(x['makespan_s'] for x in st); acts = sum(x['acts'] for x in st)
                 util = sum(x['busy'] for x in st) / (nu * mk)
-                sims.append(dict(units=nu, cand_per_us=cand / mk / 1e6, unit_util=util, acts_per_cand=acts / cand))
+                sims.append(dict(units=nf, cand_per_us=cand / mk / 1e6, unit_util=util, acts_per_cand=acts / cand))
             if not sims: continue
             apc = sims[0]['acts_per_cand']
             e_er = energy(s, nw, mem, apc, True); e_full = energy(s, nwf, mem, apc, False)
@@ -158,4 +186,5 @@ if __name__ == '__main__':
                   f'(filter {e_er["filter"]*1e12:.0f}, ref {e_er["ref"][0]*1e12:.0f}-{e_er["ref"][1]*1e12:.0f}, read {e_er["read"]*1e12:.0f}, act {e_er["act"]*1e12:.0f}); '
                   f'full {e_full["total"][0]*1e12:.0f}-{e_full["total"][1]*1e12:.0f} pJ')
             for x in sims: print(f'     {x["units"]:3d} units: {x["cand_per_us"]:.2f} cand/us, unit utilisation {x["unit_util"]:.2f}')
-    json.dump(res, open(f'{OUT}/a8_{tag}_{nr}.json', 'w'), indent=1, default=float)
+    res['filter'] = FILTER; res['delay'] = DELAY
+    json.dump(res, open(f'{OUT}/a8_{tag}_{nr}_{FILTER}_{DELAY}.json', 'w'), indent=1, default=float)

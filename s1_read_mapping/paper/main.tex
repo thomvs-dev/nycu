@@ -1,0 +1,317 @@
+% S1 paper, first full draft (A6). IEEE TCAD template (IEEEtran, journal mode).
+% Framing: negative-result ("does it pay off?"). The alternative fault-study framing differs only in the
+% title, abstract, contributions order and Section I; see ../paper/FRAMING_OPTIONS.md.
+% Every number is [simulated] on this project's netlists unless the text cites a published value.
+% Sources for each number: results/a6/fig_data.json, results/a5/*.json, results/a3/model.json, results/a4/a4_normalised.json,
+% results/original_2026-11-24/*.json, results/a1/*.json.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Does Stateful-Logic Processing-in-Memory Pay Off for Genome Read Mapping? A Fault-Aware Comparison with a Same-Function CMOS Filter}
+
+\author{Thomas~\todo{surname},~\todo{advisor}%
+\thanks{\todo{affiliation, National Yang Ming Chiao Tung University; funding.}}}
+
+\markboth{IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems}{}
+
+\maketitle
+
+\begin{abstract}
+Processing-in-memory (PIM) accelerators for genome read mapping run edit-distance filtering and alignment as hundreds of thousands of in-memory NOR operations per candidate, report large energy gains over CPUs and GPUs, and assume fault-free logic. We test both assumptions. We build verified gate-level (MAGIC NOR) netlists of a 150\,bp banded edit-distance filter and an affine aligner, inject transient, stuck-at and one-sided faults, and run end-to-end mapping on a bacterial genome and human chromosome~21. With exact host verification after the filter, read loss stays at about 200\,ppm (175--250) at a gate error rate of $10^{-5}$ on both genomes; when the aligner also runs in memory, silent, strictly worse mappings reach 500--550\,ppm at $10^{-6}$ on chr21. A per-cell diagonal-invariant check with selective host recompute protects the filter at 1.44$\times$ gates, better than triple modular redundancy at 3.1$\times$, but no scheme short of recomputing every candidate keeps losses below 50\,ppm at $10^{-4}$ or above. We then synthesise the same filter in standard cells (45\,nm and 7\,nm, post-route, SDF-timed gate-level power): 0.69\,nJ per filter run at 45\,nm, below the best published digital filter normalised to the same task. Combining measured switching activity, protection cost and data placement, in-memory filtering uses less energy than the CMOS filter only below 1.4--2.3\,fJ per switching event at error rates $\le 3\times10^{-6}$, and at no energy above about $10^{-4}$. Published figures range from 2.8\,fJ (single-device simulation) to about 1\,pJ (measured array programming), and measured stateful-gate error rates are about $6\times10^{-3}$. The energy gains reported for in-memory read mapping come from CPU and GPU baselines, not from in-memory logic.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Processing-in-memory, stateful logic, MAGIC, fault injection, reliability, genome read mapping, edit distance, energy efficiency.
+\end{IEEEkeywords}
+
+%=====================================================================================================
+\section{Introduction}
+\IEEEPARstart{S}{hort-read} mapping spends most of its time checking candidate reference locations with an edit-distance filter and then aligning the survivors. Processing-in-memory (PIM) designs move both steps into the memory array: DART-PIM~\cite{dartpim} evaluates a banded Wagner--Fischer filter as \num{254585} MAGIC NOR operations per candidate and the affine aligner as \num{1288281}; RAPIDx~\cite{rapidx}, CRAM-based aligners~\cite{cramseq,chowdhury2020} and SieveMem~\cite{sievemem} follow the same idea with other cells. Their reported gains are measured against CPUs and GPUs, and their logic is assumed to be exact.
+
+Both assumptions matter for a decision kernel. A filter that compares a distance with a threshold turns a small arithmetic error into a lost read or an extra verification, and an in-memory aligner that picks the best of several near-repeats turns it into a silent wrong mapping. Stateful logic is also not free: each NOR costs an initialisation write and a conditional switch, while a CMOS gate costs about a femtojoule. The relevant comparison is therefore not PIM against a CPU but PIM, with whatever protection its error rate demands, against a CMOS circuit that computes the same function with the same data placement.
+
+This paper answers two questions. (i) Which stages of in-memory read mapping tolerate which gate error rates, and what does protection cost? (ii) Once that cost is paid, at which device energy per switching event and error rate does the in-memory filter use less energy than a same-function CMOS filter? Fig.~\ref{fig:crossover} previews the answer: the winning region lies below about 2\,fJ per switching event and $3\times10^{-6}$ errors per gate, and no published device figure falls inside it.
+
+Contributions:
+\begin{enumerate}
+\item Verified gate-level NOR netlists of a 150\,bp banded edit-distance filter (\num{426008}--\num{431521} gates) and an affine aligner (\num{1337798} gates), with an open bit-parallel fault-injection simulator (512 instances per pass).
+\item A decision-level fault analysis (false rejects vs.\ false accepts; lost reads vs.\ silent wrong mappings) on synthetic classes, a 5.2\,Mb bacterial genome and human chr21 (about 40 candidates per read), including a reproduction of the DATE~2024 gate-flip methodology~\cite{chowdhury2024} that shows how averaged score metrics hide decision failures.
+\item A protection study with faulted voters: carry-level TMR, last-rows TMR, full TMR, and a per-cell diagonal-invariant check with selective host recompute that beats full TMR at 1.44$\times$ gates; and fixes for silent wrong mappings, of which only exact host alignment or full TMR are complete.
+\item A same-function CMOS baseline: row-serial and glitch-free systolic filters (3- and 4-bit) on Nangate45 and ASAP7, post-route, SDF-timed gate-level power on real windows, normalised against GenASM, SMX and two 2025--2026 read-mapping chips.
+\item A fault-aware crossover map (energy per switching event $\times$ gate error rate) with measured switching activity, protection cost, host work and two data-placement models, plus throughput density and endurance per human genome, with every published device figure placed on it.
+\end{enumerate}
+
+%=====================================================================================================
+\section{Background and Related Work}
+\subsection{Stateful logic and in-memory read mapping}
+In MAGIC~\cite{magic} the output cell is initialised to logic 1 (low resistance) and the input cells drive a conditional switch to 0; a NOR therefore costs one initialisation write plus, with probability $\alpha$ (the fraction of outputs equal to 0), one switching evaluation. Initialisation dominates the measured energy of laboratory gates~\cite{bende2024} and of SPICE-level evaluations of ISCAS'85 circuits~\cite{memspice}. DART-PIM~\cite{dartpim} maps a banded linear Wagner--Fischer filter (3-bit, threshold 6) and an affine stage with unit costs (band $\pm$31, threshold 31) to RRAM crossbars and buckets reads by reference location so that each candidate is processed where its reference segment is stored. RAPIDx~\cite{rapidx}, FiltPIM~\cite{filtpim}, SieveMem~\cite{sievemem}, ClaPIM~\cite{clapim} and CRAM-Seq~\cite{cramseq} are other in-memory filters and aligners; none evaluates logic faults.
+
+\subsection{Reliability of in-memory logic}
+Chowdhury et al.~\cite{chowdhury2024} introduced gate flips (a write error turns one gate into another) and evaluated a 16-character DNA string-matching kernel with an averaged score metric, reporting it as the most resilient benchmark (19\% loss at $10^{-3}$). It has no edit-distance DP, filter decisions, read-level metrics or protection. Protection for stateful logic has been studied as in-memory ECC~\cite{leitersdorf2021dac,cilasun2024}, N-modular redundancy~\cite{zhu2021nmr} and, for CRAM DNNs, carry-only MAJ3 voting with ideal CMOS voters~\cite{cramer}. Hu et al.~\cite{hu2019} compared stateful memristor logic with CMOS at the gate and full-adder level and found it worse in devices and power--delay product; we extend that comparison to an application kernel with protection charged.
+
+\subsection{Digital read-mapping hardware}
+GenASM~\cite{genasm} and Scrooge~\cite{scrooge} run Bitap-based filtering and alignment in 28\,nm; SMX~\cite{smx} is a 22\,nm sequence-alignment engine; FPGA pre-alignment filters include Shouji~\cite{shouji}, SneakySnake~\cite{sneakysnake} and HLS banded Myers~\cite{hlsfilters}. Two recent chips report measured or designed read-mapping energy: a 28\,nm pangenome mapper (about 0.63\,\textmu J per 150\,bp read, measured)~\cite{tsinghua2025} and a 16\,nm Bitap aligner~\cite{nycu2026}. Table~\ref{tab:prior} positions this work.
+
+\begin{table}[t]
+\centering
+\caption{Closest prior work against the scope of this paper.}
+\label{tab:prior}
+\footnotesize
+\begin{tabular}{@{}p{1.6cm}p{1.6cm}p{1.6cm}p{2.3cm}@{}}
+\toprule
+ & DATE 2024~\cite{chowdhury2024} & DART-PIM~\cite{dartpim} & This work \\
+\midrule
+Kernel & 16-char Hamming & Banded WF + affine & Banded WF + affine (verified netlists) \\
+Faults & Gate flips, periodic & None & Flip, stuck-at, one-sided, gate flips; periodic and Poisson \\
+Metric & Averaged score & Accuracy vs BWA & Lost reads, worse mappings, verifications \\
+Protection & None & None & TMR variants (faulted voters), invariant check, host fixes \\
+Baseline & None & CPU/GPU & Same-function CMOS filter, post-route \\
+Endurance & None & None & Writes per cell per genome \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================================================
+\section{Methodology}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm and 4mm, >={Stealth[length=2mm]}, font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, inner sep=2pt},
+  fault/.style={draw, red!70!black, star, star points=7, inner sep=0.6pt, fill=red!15}]
+\node[box] (seed) {Seeding\\(minimizers)};
+\node[box, right=of seed] (filt) {Banded WF filter\\$d\le6$?};
+\node[box, right=of filt] (ver) {Exact host\\verification};
+\node[box, below=6mm of ver] (aff) {In-memory\\affine aligner};
+\node[box, right=of ver, xshift=-1mm] (map) {Mapping};
+\node[box, below=6mm of filt, dashed] (cmos) {Same-function\\CMOS filter};
+\draw[->] (seed) -- (filt); \draw[->] (filt) -- (ver); \draw[->] (ver) -- (map);
+\draw[->] (filt.south east) -- (aff.west) node[midway, below, sloped]{or};
+\draw[->] (aff.east) -| (map.south);
+\draw[->, dashed] (seed.south) |- (cmos.west);
+\node[fault] at (filt.north east) {}; \node[fault] at (aff.north east) {};
+\end{tikzpicture}
+\caption{Pipeline studied. Stars mark fault-injection points (in-memory filter and, in the second configuration, the in-memory aligner). The dashed path is the CMOS alternative compared in Section~\ref{sec:cmos}.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Netlists}
+The filter computes a banded (band $\pm$6) Wagner--Fischer distance between a 150\,bp read and a reference window with 4-bit saturating cells and accepts candidates with $d\le 6$. Each DP cell is built from 2-input NOR gates only (MAGIC-compatible): a mismatch detector, a diagonal adder with saturation, gap incrementers, a min of up/left, and a final min (\emph{minfirst}, \num{426008} gates); a structural variant with a three-way min (\emph{threeway}, \num{488000}) tests transfer across structure. A free start/end variant for real reads has \num{431521} gates; a 3-bit version (\num{319882}) makes the same accept decisions for threshold 6. The affine stage (mismatch 4, gap open 6, extend 2, band $\pm$6, 6-bit) has \num{1337798} gates; a parameterised version reproduces DART-PIM's unit-cost second stage (band $\pm$31, 5-bit; 2.53\,M gates linear, 5.25\,M three-matrix). Protected variants add TMR with 6-NOR voters (themselves faulted) at the carry, last-$K$-rows or full level, and a per-cell diagonal-invariant check $D_g \le D \le D_g + m'$ (1.44$\times$ gates). Every netlist matches its integer reference on all test and real windows. Table~\ref{tab:netlists} lists them.
+
+\begin{table}[t]
+\centering
+\caption{Netlists (2-input NOR gates).}
+\label{tab:netlists}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Netlist & Gates \\
+\midrule
+Filter, global, minfirst (4-bit) & \num{426008} \\
+Filter, global, threeway & \num{488000} \\
+Filter, free start/end (real reads) & \num{431521} \\
+\quad + last-10-row TMR & \num{492709} (1.14$\times$) \\
+\quad + diagonal-invariant check & \num{620561} (1.44$\times$) \\
+\quad + full TMR & \num{1339203} (3.10$\times$) \\
+Filter, 3-bit (same decisions) & \num{319882} \\
+Affine stage (WFA2 penalties) & \num{1337798} \\
+DART-PIM linear WF (published) & \num{254585} \\
+DATE 2024 kernel, rebuilt & 812 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fault models and simulator}
+We inject (i) transient output flips, (ii) stuck-at faults, (iii) initialisation failures (output forced to 0) and (iv) evaluation failures (output forced to 1), independently per gate (Poisson count), and the two-rate gate-flip model of~\cite{chowdhury2024} with their periodic injection. The simulator evaluates 64 instances per machine word and 8 words per pass in topological order; faults are drawn per instance. Rates span $10^{-7}$ to $10^{-3}$; synthetic classes use \num{20000}--\num{100000} instances per point with Wilson intervals.
+
+\subsection{Workloads and metrics}
+Synthetic classes: true hits with 0--2 and 5--6 edits, near decoys with 7--10 edits, random decoys. Real genomes: \emph{B.~fragilis} (5.15\,Mb; \num{100000} reads, 1.66 candidates per read) and GRCh38 chr21 (\num{20000} reads per seed, about 40 candidates per read), wgsim-style reads at 0.2\% and 1\% error, minimizer seeding $k=15$, $w=10$. Metrics: decision flips; lost reads (true location rejected); verifications per read; strictly worse mappings (reported location has a worse fault-free score than the true one; equal-score repeats are counted as ties, not errors); host recomputes per read.
+
+%=====================================================================================================
+\section{Masking and Sensitivity}
+A single transient fault leaves the computed distance unchanged in 94--99\% of instances. Decisions flip only near the threshold: 1.9\% of single faults flip a true hit with 5--6 edits and 2.5\% flip a near decoy, while random decoys almost never flip. The two netlist structures agree within 1.5$\times$, and one-sided faults (initialisation or evaluation failure) cause 0.4--0.6$\times$ the flips of symmetric flips. With a free end, the indel fraction has no measurable effect.
+
+Fig.~\ref{fig:roles} shows where the flips originate. The final-min select and saturating adders are the most sensitive per gate; the large min(up, left) compare block (23\% of gates) is almost fully masked for true hits. Fig.~\ref{fig:rows} shows the position dependence: flips of true hits are spread evenly along the read, while flips of near decoys concentrate in the last rows, where the distance approaches the threshold. This is the basis for last-rows TMR in Section~\ref{sec:protect}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig2_roles.pdf}
+\caption{Decision flips per injected single fault by gate role (minfirst filter; \num{100000} instances per class).}
+\label{fig:roles}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig3_rows.pdf}
+\caption{Share of decision flips by DP row block.}
+\label{fig:rows}
+\end{figure}
+
+%=====================================================================================================
+\section{Averaged vs.\ Decision Metrics}
+To compare with~\cite{chowdhury2024}, we rebuilt their kernel in NOR (812 gates). Their averaged metric on our rebuild is 0.83\% at $10^{-5}$ and 8.2\% at $10^{-4}$, the same order as their reported values; at $10^{-3}$ our rebuild is about 4$\times$ worse, consistent with their MAJ gates masking more. Exposure, not only the error rate, sets risk: at $10^{-5}$ a 16-character match receives 0.016 fault events per query, our 150\,bp filter 4.3 per candidate.
+
+Fig.~\ref{fig:date24} applies their fault model to our filter. At $10^{-4}$ the averaged score error is 12.9\% while 64\% of reads fail to find the best match when the in-memory score is the final answer; at $10^{-5}$ it is 1.3\% against 5.1\%. Periodic and independent injection agree on our kernel because every candidate receives several events at $10^{-5}$ and above. An averaged score metric is not a proxy for decision quality.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig4_date24.pdf}
+\caption{Two-rate gate-flip model of~\cite{chowdhury2024} on our filter ($P_{NW}=P_{EW}$, \num{10000} candidates per class). Best-match failure uses 1 true hit, 10 near and 100 random decoys per read [assumed].}
+\label{fig:date24}
+\end{figure*}
+
+%=====================================================================================================
+\section{End-to-End Read Mapping}
+\subsection{Filter with exact host verification}
+Fig.~\ref{fig:lost} shows lost reads against gate error rate. Unprotected, losses are 0 at $10^{-6}$, 40--50\,ppm at $3\times10^{-6}$, 175--220\,ppm at $10^{-5}$ and about 1\% at $10^{-4}$, nearly identical on both genomes, because exact verification turns false accepts into extra work rather than errors (1.04 verifications per read fault-free on the bacterium). At 1\% read error, losses are about 10$\times$ higher.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig5_lost_reads.pdf}
+\caption{Lost reads with exact host verification after the in-memory filter (0.2\% read error; mean of two fault seeds).}
+\label{fig:lost}
+\end{figure*}
+
+\subsection{Both stages in memory}
+When the aligner also runs in memory (DART-PIM's design), faults produce silent, strictly worse mappings (Fig.~\ref{fig:wrong}). Almost all of them come from aligner faults (Fig.~\ref{fig:wrong}a); the main mechanism is the true location's score being pushed up so that a near-repeat wins (64 of 75 off-target mappings at $10^{-5}$). On the bacterium, worse mappings are 30\,ppm at $10^{-6}$ and 340\,ppm at $10^{-5}$; on chr21, with about 40 candidates per read, they are 500--550\,ppm at $10^{-6}$ and \num{5350}--\num{6500}\,ppm at $10^{-5}$, 15--20$\times$ the bacterium. DART-PIM's unit-cost second stage gives 220--480\,ppm at $10^{-5}$ on the bacterium, so the result does not depend on our penalties. For scale, DART-PIM's fault-free disagreement with BWA-MEM is 2000--3000\,ppm~\cite{dartpim}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig6_wrong_mappings.pdf}
+\caption{Filter and aligner both in memory. (a) Off-target mappings by faulty stage (bacterium, ties included). (b) Strictly worse mappings, tie-aware, bacterium vs.\ chr21 (chr21: mean of two seeds).}
+\label{fig:wrong}
+\end{figure*}
+
+%=====================================================================================================
+\section{Protection and Endurance}\label{sec:protect}
+\subsection{Filter protection}
+Carry-level TMR with faulted voters is worse than none: the voters add more exposed gates than they remove. Last-10-row TMR (1.14$\times$) removes false accepts near the threshold, and with the threshold relaxed to 8 it gave 2--3\,ppm lost reads in our synthetic end-to-end model at $7.6\times10^{-6}$--$10^{-5}$; on real reads at threshold 6 it does not reduce lost reads (Fig.~\ref{fig:lost}). Full TMR (3.10$\times$) reaches 50\,ppm at $10^{-5}$ but 590--675\,ppm at $10^{-4}$. Data ECC cannot help: it encodes results that are already wrong. Its logic-level counterpart, the per-cell diagonal-invariant check, flags inconsistent cells; recomputing on the host only the flagged candidates with $d=7$--10 gives 10--25\,ppm at $10^{-5}$ with 0.02 (bacterium) to 1.5 (chr21) recomputes per read, better than full TMR at less than half its gates (Fig.~\ref{fig:protcost}). At $10^{-4}$ only recomputing every flagged candidate meets 50\,ppm, which on chr21 means 39 host recomputes per read, i.e.\ the host redoes the filter.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig7_protection_cost.pdf}
+\caption{Protection cost (gates) against lost reads at $10^{-5}$ (filled) and $10^{-4}$ (open).}
+\label{fig:protcost}
+\end{figure*}
+
+\subsection{Fixes for silent wrong mappings}
+Fig.~\ref{fig:fixes} compares fixes at $10^{-5}$. Re-scoring the winner does not help, because the usual failure is the true location being demoted, not the winner being mis-scored. Re-scoring the top two on the host removes most worse mappings (340 to 50\,ppm) but no lost reads. Time redundancy on the same faulty logic doubles lost reads. A cross-stage consistency check ($2d-2\le s\le 8d+8$) cuts lost reads 4.5$\times$ with host work for 7--12\% of reads. Only host alignment of every survivor or full TMR of both stages (3.15$\times$) removes both problems. Design rule: keep the final alignment decision out of unprotected in-memory logic unless the gate error rate is at or below about $10^{-6}$, and lower on human-scale candidate counts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig8_fixes.pdf}
+\caption{Fixes for silent wrong mappings (bacterium, \num{100000} reads, 0.2\% read error, gate error $10^{-5}$).}
+\label{fig:fixes}
+\end{figure*}
+
+\subsection{Endurance}
+On our netlist the measured $\alpha$ is 0.62, so each gate causes 1.62 switching events and 1.24 cell state changes per run; a filter run changes about \num{315000} cell states. Over a human genome (about 1,000 candidates per read~\cite{dartpim}) each scratch cell is written 0.45--3.5\,M times, so a device with $10^{6}$ cycles lasts 0.3--2.2 genomes, $10^{9}$ cycles 284--2240 genomes, and $10^{12}$ cycles $2.8\times10^{5}$--$2.2\times10^{6}$ genomes.
+
+%=====================================================================================================
+\section{Comparison with a Same-Function CMOS Filter}\label{sec:cmos}
+\subsection{CMOS designs}
+We wrote the same filter in Verilog in two styles: row-serial ($U$ rows per clock) and a glitch-free systolic array (13 processing elements on the band diagonals, two interleaved candidates), each in 3- and 4-bit versions. All designs were run through OpenROAD-flow-scripts on Nangate45 and ASAP7 and checked post-route on 300 real windows with zero mismatches. Power was computed by OpenSTA from SDF-back-annotated gate-level simulation. Zero-delay energy is a floor, not a design point: glitches raise the row-serial design 2.5$\times$; the systolic design removes most glitches (1.39$\times$) but pays in registers. Table~\ref{tab:digital} lists the results with published hardware normalised to the same task (150\,bp, band $\pm$6).
+
+\begin{table}[t]
+\centering
+\caption{Digital filters normalised to one 150\,bp, band $\pm$6 filter run.}
+\label{tab:digital}
+\footnotesize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Design & Node & E/run & Runs/s/mm$^2$ \\
+\midrule
+This work, systolic 3-bit & 45\,nm & 0.69\,nJ & 2.4\,G \\
+This work, systolic 4-bit & 45\,nm & 0.97\,nJ & 1.9\,G \\
+This work, systolic 4-bit & 7\,nm & 0.22--0.34\,nJ & 31\,G \\
+GenASM-DC~\cite{genasm} & 28\,nm & $\sim$1.4\,nJ & $\sim$0.48\,G \\
+SMX~\cite{smx} (peak) & 22\,nm & n/a & 0.31--1.5\,G \\
+DART-PIM linear WF~\cite{dartpim} & 28\,nm & 45.9\,nJ & 0.27--1.1\,M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{In-memory energy}
+We price DART-PIM's own mapping (\num{254585} NOR per run, 1.26$\times$ fewer than our 3-bit netlist, which favours the in-memory side) with our measured $\alpha$ and published energies per switching event: 2.8\,fJ (SOT-MRAM device simulation)~\cite{sotmram2023}, 6.4 and 12.8\,fJ (RACER aggressive and evaluation values)~\cite{racer}, 90\,fJ (DART-PIM)~\cite{dartpim}, 75--139\,fJ per gate (SPICE of RRAM and MRAM crossbars)~\cite{singh2023,am5}, and about 1\,pJ (measured kb-array programming)~\cite{irps2018}. Laboratory MAGIC gates use \textmu s--ms pulses and spend 85\% of their energy on initialisation~\cite{bende2024}. Array lines, drivers and sensing are not modelled beyond DART-PIM's 1.25--1.86$\times$ overhead, which again favours the in-memory side.
+
+\subsection{Data placement}
+DART-PIM buckets reads by reference location, so the matched digital design does too: the reference window comes from on-chip SRAM at 0.10--0.47\,nJ per candidate. For the opposite extreme we charge the digital design one random 64\,B DRAM access per candidate (2.7\,nJ HBM2, 10.2\,nJ DDR) and the in-memory design only its read transfer (0.20\,nJ).
+
+\subsection{Break-even and crossover}
+Per error rate, we take the cheapest protection that meets 50\,ppm lost reads, add its extra gates and host work, and solve for the energy per switching event at which the in-memory filter matches the digital one. Fig.~\ref{fig:crossover} and Table~\ref{tab:breakeven} give the result. With on-chip data, break-even is 1.4--2.3\,fJ at 45\,nm for error rates up to $3\times10^{-6}$, 0.5--1.1\,fJ at $10^{-5}$, and 0.3--1.5\,fJ against the 7\,nm filter. Against GenASM-DC it rises only to 3--4\,fJ. Even with a random DDR access per candidate on the digital side, break-even stays at or below 26\,fJ, under every array-level figure. Above about $10^{-4}$ there is no break-even at any energy: only host recompute of every candidate meets the loss target, so the in-memory filter saves nothing.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig9_crossover.pdf}
+\caption{Crossover map: energy per switching event below which in-memory filtering uses less energy per read than the digital filter, against gate error rate, per digital baseline. Horizontal lines: published device figures; vertical lines: published or modelled gate error rates.}
+\label{fig:crossover}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Break-even energy per switching event (fJ), 50\,ppm lost-read target. B = \emph{B.~fragilis}, H = chr21.}
+\label{tab:breakeven}
+\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}llllll@{}}
+\toprule
+Digital baseline & & $10^{-6}$ & $10^{-5}$ & $3{\times}10^{-5}$ & $\ge10^{-4}$ \\
+\midrule
+45\,nm, on-chip & B & 1.4--2.3 & 0.67--1.1 & 0.54--0.91 & none \\
+ & H & 1.4--2.3 & 0.53--0.89 & 0.12--0.29 & none \\
+7\,nm, on-chip & B & 0.30--1.5 & 0.13--0.70 & 0.08--0.57 & none \\
+ & H & 0.29--1.5 & 0.10--0.55 & $\le$0.13 & none \\
+GenASM-DC, on-chip & B & 3.2--4.0 & 1.5--1.9 & 1.3--1.6 & none \\
+ & H & 3.1--4.0 & 1.2--1.6 & 0.45--0.62 & none \\
+45\,nm, rand.\ HBM2 & B & 7.7 & 3.7 & 3.2 & none \\
+ & H & 7.6 & 3.1 & 1.3 & none \\
+45\,nm, rand.\ DDR & B & 26 & 13 & 11 & none \\
+ & H & 26 & 11 & 4.8 & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Throughput density and published systems}
+A crossbar of 32 linear-WF rows (944\,\textmu m$^2$) completes 44--66\,M runs/s per mm$^2$; the 45\,nm 3-bit systolic filter completes 2.4\,G, and 0.9--3.6\,mm$^2$ of it matches DART-PIM's whole filter rate. At the system level, a measured 28\,nm pangenome mapper spends about 0.63\,\textmu J per 150\,bp read~\cite{tsinghua2025}, against 53--90\,\textmu J modelled for DART-PIM (different scope).
+
+%=====================================================================================================
+\section{Technology Map and Design Rules}
+Table~\ref{tab:techmap} places published device figures on the results. No published (energy, error rate) pair falls in the winning region. For in-memory filtering to pay off against a same-function CMOS filter, a stateful-logic technology needs, at the same time: at most about 1--2\,fJ per switching event including initialisation, a gate error rate of at most about $3\times10^{-6}$, and endurance of $10^{9}$--$10^{12}$ cycles. The final alignment decision should stay out of unprotected in-memory logic.
+
+\begin{table}[t]
+\centering
+\caption{Technology map (filter + exact verification, real genome, 0.2\% read error).}
+\label{tab:techmap}
+\footnotesize
+\begin{tabular}{@{}p{3.0cm}p{1.7cm}p{2.6cm}@{}}
+\toprule
+Figure & Source & Outcome \\
+\midrule
+RRAM Scouting AND, 1.3--3.1$\times10^{-6}$ (not MAGIC) & \cite{brackmann2023}, derived from measurement & 0 lost reads in \num{200000} at $10^{-6}$; best case \\
+CRAM NAND, $\sim6\times10^{-3}$ & \cite{lv2024}, measured & unusable, even with full TMR \\
+CRAM NAND, $2.1\times10^{-4}$ (200\% TMR) & \cite{lv2024}, projected & $\sim$1\% lost reads; full TMR needed \\
+CRAM NAND, $7.6\times10^{-6}$ (300\% TMR) & \cite{lv2024}, projected & 60--80\,ppm lost unprotected \\
+CRAM-ER, $2\times10^{-6}$ (133\% TMR) & \cite{cramer}, modelled & below the wall; energy still decides \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================================================
+\section{Limitations}
+The netlists are ours; DART-PIM's are not public, so energy uses its gate count and fault statistics use ours. Two genomes were studied, chr21 at \num{20000} reads per seed (memory-limited), and the full human genome (about 1,000 candidates per read) was not run. Faults are independent per gate; correlated faults are not modelled. Crossbar placement, line and driver energy are covered only by DART-PIM's overhead factor. Digital data movement uses literature values. Synthesis used 2022 OpenROAD with current OpenSTA; ASAP7 timed simulation is approximate (no interconnect delays). MAGIC gate error rates have not been measured below about $10^{-3}$.
+
+\section{Conclusion}
+At gate level, in-memory edit-distance filtering is robust when an exact host step follows it: most faults are masked, and a cheap invariant check handles the rest up to about $3\times10^{-5}$. In-memory alignment is not: it produces silent wrong mappings that grow with candidates per read. Against a same-function CMOS filter with the same data placement, the in-memory filter saves energy only below about 2\,fJ per switching event and $3\times10^{-6}$ errors per gate, and never above about $10^{-4}$. No published device meets both. The gains reported for in-memory read mapping come from CPU and GPU baselines. Netlists, simulator, RTL and scripts are released at \todo{public URL}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

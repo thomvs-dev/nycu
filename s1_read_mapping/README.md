@@ -75,6 +75,13 @@ python3 src/a5_plot.py                            # results/a5/fig_crossover.{pn
 need the checked netlists from the Build section and, for chr21, `src/get_chr21.py`. Reports: `results/a3/A3_RESULTS.md`,
 `results/a4/A4_RESULTS.md`, `results/a5/A5_RESULTS.md`.
 
+## Paper figures and draft (A6)
+```
+python3 src/a6_figures.py                         # Figs. 2-8 -> results/a6/ (+ fig_data.json with every plotted number)
+cp results/a6/fig*.pdf paper/figs/; cp results/a5/fig_crossover.pdf paper/figs/fig9_crossover.pdf
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main   # IEEEtran (TCAD), needs texlive-science, -pictures, -publishers
+```
+
 ## Files
 - `src/netlist.py` filter netlist generator (cells, variants, TMR, check), `src/affine.py` / `src/affine_param.py` second stage
 - `src/sim.c` bit-parallel simulator, 512 instances per pass, fault modes 0-7 (see header)

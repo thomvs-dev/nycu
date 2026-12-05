@@ -1,4 +1,6 @@
 // Self-checking testbench for bwf_filter: streams every vector, compares edist with the integer reference.
+// With -DEARLY the DUT may finish before row L: streaming stops at done; accept must match the reference
+// on every vector and edist must match whenever the reference accepts (rejected: edist must exceed TH).
 // RTL:  iverilog -g2012 -DSEMI=1 -DFREESTART=1 -DU=1 -DVEC=\"vec_x.hex\" -DN=1200 tb_bwf.v bwf_filter.v
 // Gate: add -DGATE -DTOP=bwf_u1 and the netlist + cell models (parameters fixed in the netlist); -DVCD=\"x.vcd\" dumps tb.dut.
 `timescale 1ns/1ps
@@ -10,6 +12,9 @@
 `endif
 `ifndef U
 `define U 1
+`endif
+`ifndef EARLY
+`define EARLY 0
 `endif
 `ifndef N
 `define N 100
@@ -29,13 +34,13 @@ module tb;
     wire [B-1:0] edist;
     reg [VW-1:0] vec [0:`N-1];
     reg [VW-1:0] v;
-    integer n, c, u, errs, acc_ref, acc_dut, cyc;
+    integer n, c, u, errs, acc_ref, acc_dut, cyc, early_n;
     always #(`PERIOD / 2) clk = ~clk;
 `ifdef GATE
     `TOP dut (.clk(clk), .rst(rst), .start(start), .ref_init(ref_init), .rd_bases(rd_bases),
                     .rf_bases(rf_bases), .done(done), .edist(edist), .accept(accept));
 `else
-    bwf_filter #(.SEMI(`SEMI), .FREESTART(`FREESTART), .U(U)) dut (.clk(clk), .rst(rst), .start(start),
+    bwf_filter #(.SEMI(`SEMI), .FREESTART(`FREESTART), .U(U), .EARLY(`EARLY)) dut (.clk(clk), .rst(rst), .start(start),
                     .ref_init(ref_init), .rd_bases(rd_bases), .rf_bases(rf_bases), .done(done), .edist(edist), .accept(accept));
 `endif
     function [1:0] rdb(input integer p); rdb = (p < L) ? v[2*p +: 2] : 2'b00; endfunction
@@ -58,7 +63,7 @@ module tb;
             for (u = 0; u <= W; u = u + 1) ref_init[2*u +: 2] = rfb(u);
             @(negedge clk);
             start = 0; cyc = cyc + 1;
-            for (c = 0; c < L / U; c = c + 1) begin
+            for (c = 0; c < L / U && !(`EARLY && done); c = c + 1) begin
                 for (u = 0; u < U; u = u + 1) begin
                     rd_bases[2*u +: 2] = rdb(c * U + u);
                     rf_bases[2*u +: 2] = rfb(c * U + W + 1 + u);
@@ -66,7 +71,8 @@ module tb;
                 @(negedge clk); cyc = cyc + 1;
             end
             if (done !== 1'b1) begin $display("ERROR: done not set at vector %0d", n); errs = errs + 1; end
-            if (edist !== v[VW-1 -: 4]) begin
+            if (`EARLY ? (accept !== (v[VW-1 -: 4] <= 6) || (v[VW-1 -: 4] <= 6 && edist !== v[VW-1 -: 4]) || (v[VW-1 -: 4] > 6 && edist <= 6))
+                       : (edist !== v[VW-1 -: 4])) begin
                 if (errs < 10) $display("MISMATCH vector %0d: dut %0d ref %0d", n, edist, v[VW-1 -: 4]);
                 errs = errs + 1;
             end

@@ -13,11 +13,12 @@
 // Protocol: assert start for one cycle with ref_init = ref[0..W] (W+1 bases, base 0 in bits [1:0]);
 // then for c = 0 .. L/U-1, present rd_bases = read[cU .. cU+U-1] and rf_bases = ref[cU+W+1 .. cU+W+U]
 // (base u in bits [2u+1:2u]; positions past the window are don't-care). eedist/accept are valid when
-// done = 1 (one cycle after the last row) and stay valid until the next start. The final-min chain is
+// done = 1 (one cycle after the last row, or after the row that triggers early rejection when EARLY = 1) and stay valid until the next start. The final-min chain is
 // operand-isolated (inputs forced to 0 while busy) so it does not toggle on every row.
 module bwf_filter #(
     parameter L = 150, parameter W = 6, parameter B = 4, parameter TH = 6,
-    parameter SEMI = 1, parameter FREESTART = 1, parameter U = 1
+    parameter SEMI = 1, parameter FREESTART = 1, parameter U = 1,
+    parameter EARLY = 0                        // 1: stop when every band cell of the newest row exceeds TH (A7)
 ) (
     input  wire              clk,
     input  wire              rst,
@@ -80,6 +81,18 @@ module bwf_filter #(
         end
     endgenerate
 
+    // ---- early rejection (A7): distances only grow along any path, so if every in-band cell of the newest
+    // row exceeds TH the final result exceeds TH. Then edist is a lower bound (> TH) and accept = 0.
+    // A cell > TH is a constant compare (for B = 4, TH = 6: d[3] | (d[2] & d[1] & d[0])), so this costs K
+    // small gates and one AND tree, not a min tree.
+    wire [K-1:0] big;
+    generate
+        for (k = 0; k < K; k = k + 1) begin : gbig
+            assign big[k] = (band[U][k] > TH);
+        end
+    endgenerate
+    wire allbig = &big;
+
     // ---- state update
     integer t;
     always @(posedge clk) begin
@@ -101,7 +114,7 @@ module bwf_filter #(
                 rwin[t] <= win[U][t];
             end
             row <= row + U;
-            if (row + U > L) begin busy <= 1'b0; done <= 1'b1; end
+            if (row + U > L || (EARLY && allbig)) begin busy <= 1'b0; done <= 1'b1; end
         end
     end
 

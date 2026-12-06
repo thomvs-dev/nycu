@@ -62,7 +62,7 @@ In MAGIC~\cite{magic} the output cell is initialised to logic 1 (low resistance)
 Chowdhury et al.~\cite{chowdhury2024} introduced gate flips (a write error turns one gate into another) and evaluated a 16-character DNA string-matching kernel with an averaged score metric, reporting it as the most resilient benchmark (19\% loss at $10^{-3}$). It has no edit-distance DP, filter decisions, read-level metrics or protection. Protection for stateful logic has been studied as in-memory ECC~\cite{leitersdorf2021dac,cilasun2024}, N-modular redundancy~\cite{zhu2021nmr} and, for CRAM DNNs, carry-only MAJ3 voting with ideal CMOS voters~\cite{cramer}. Hu et al.~\cite{hu2019} compared stateful memristor logic with CMOS at the gate and full-adder level and found it worse in devices and power--delay product; we extend that comparison to an application kernel with protection charged.
 
 \subsection{Digital read-mapping hardware}
-GenASM~\cite{genasm} and Scrooge~\cite{scrooge} run Bitap-based filtering and alignment in 28\,nm; SMX~\cite{smx} is a 22\,nm sequence-alignment engine; FPGA pre-alignment filters include Shouji~\cite{shouji}, SneakySnake~\cite{sneakysnake} and HLS banded Myers~\cite{hlsfilters}. Two recent chips report measured or designed read-mapping energy: a 28\,nm pangenome mapper (about 0.63\,\textmu J per 150\,bp read, measured)~\cite{tsinghua2025} and a 16\,nm Bitap aligner~\cite{nycu2026}. Table~\ref{tab:prior} positions this work.
+GenASM~\cite{genasm} and Scrooge~\cite{scrooge} run Bitap-based filtering and alignment in 28\,nm; SMX~\cite{smx} is a 22\,nm sequence-alignment engine; FPGA pre-alignment filters include Shouji~\cite{shouji}, SneakySnake~\cite{sneakysnake} and HLS banded Myers~\cite{hlsfilters}. Two recent chips report measured or designed read-mapping energy: a 28\,nm end-to-end genome analysis chip (short-read mapping at 2.45\,M reads/J, about 0.41\,\textmu J per read of up to 150\,bases, measured chip power)~\cite{wu2025tbcas} and a 16\,nm Bitap aligner~\cite{nycu2026}. Table~\ref{tab:prior} positions this work.
 
 \begin{table}[t]
 \centering
@@ -282,7 +282,7 @@ GenASM-DC, on-chip & B & 3.2--4.0 & 1.5--1.9 & 1.3--1.6 & none \\
 \end{table}
 
 \subsection{Throughput density and published systems}
-A crossbar of 32 linear-WF rows (944\,\textmu m$^2$) completes 44--66\,M runs/s per mm$^2$; the 45\,nm 3-bit systolic filter completes 2.4\,G, and 0.9--3.6\,mm$^2$ of it matches DART-PIM's whole filter rate. At the system level, a measured 28\,nm pangenome mapper spends about 0.63\,\textmu J per 150\,bp read~\cite{tsinghua2025}, against 53--90\,\textmu J modelled for DART-PIM (different scope).
+A crossbar of 32 linear-WF rows (944\,\textmu m$^2$) completes 44--66\,M runs/s per mm$^2$; the 45\,nm 3-bit systolic filter completes 2.4\,G, and 0.9--3.6\,mm$^2$ of it matches DART-PIM's whole filter rate. At the system level, a measured 28\,nm end-to-end genome analysis chip maps short reads at about 0.41\,\textmu J per read~\cite{wu2025tbcas}, against 53--90\,\textmu J modelled for DART-PIM (different scope).
 
 %=====================================================================================================
 \section{What to Build Instead: an Early-Rejection Near-Memory Filter}\label{sec:er}

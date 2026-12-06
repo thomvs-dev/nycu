@@ -27,3 +27,13 @@ repositories. 35 entries; 28 confirmed (with authors, venue, year and DOI or pag
 - hu2019 ("Overhead Requirements for Stateful Memristor Logic", TCAS-I 2019): volume, pages, authors.
 - memspice: venue ASP-DAC 2024 is from the project notes; the arXiv version shows no venue.
 - brackmann2023: confirm it is the source of the 1.3-3.1e-6 Scouting-logic error rates.
+
+## Update 2026-12-06 (after Thomas's manual check)
+- tsinghua2025 removed. The 239 bp/uJ (0.63 uJ per read) figure could not be traced to a readable paper. Replaced by
+  Wu et al., IEEE TBioCAS 19(6) 1105-1119, 2025 (PDF from Thomas): measured 28 nm chip, 400 MHz, 0.9 V, 2.73 W,
+  16.1 mm^2, read mapping 1.7 M reads/s and 2.45 M reads/J (~0.41 uJ per read, reads up to 150 bases).
+- hu2019: X. Hu, M. J. Schultis, M. Kramer, A. Bagla, A. Shetty, J. S. Friedman, TCAS-I 66(1) 263-273, 2019.
+- memspice: confirmed ASP-DAC 2024, pp. 282-287, DOI 10.1109/ASP-DAC58780.2024.10473924.
+- irps2018: G. Sassine et al. (CEA-Leti), "Sub-pJ consumption and short latency time in RRAM arrays for high endurance
+  applications", IRPS 2018.
+- Still open: nycu2026, sotmram2023, brackmann2023 (source of the error rates).

@@ -282,7 +282,7 @@ GenASM-DC, on-chip & B & 3.2--4.0 & 1.5--1.9 & 1.3--1.6 & none \\
 \end{table}
 
 \subsection{Throughput density and published systems}
-A crossbar of 32 linear-WF rows (944\,\textmu m$^2$) completes 44--66\,M runs/s per mm$^2$; the 45\,nm 3-bit systolic filter completes 2.4\,G, and 0.9--3.6\,mm$^2$ of it matches DART-PIM's whole filter rate. At the system level, a measured 28\,nm end-to-end genome analysis chip maps short reads at about 0.41\,\textmu J per read~\cite{wu2025tbcas}, against 53--90\,\textmu J modelled for DART-PIM (different scope).
+A crossbar of 32 linear-WF rows (944\,\textmu m$^2$) completes 44--66\,M runs/s per mm$^2$; the 45\,nm 3-bit systolic filter completes 2.4\,G, and 0.9--3.6\,mm$^2$ of it matches DART-PIM's whole filter rate. At the system level, a measured 28\,nm end-to-end genome analysis chip maps short reads at about 0.41\,\textmu J per read~\cite{wu2025tbcas}, against 53--90\,\textmu J modelled for DART-PIM (different scope). That chip seeds with an FM index and pre-filters before alignment, so it evaluates far fewer candidates per read than the $\sim$\num{1000} of DART-PIM; our 0.75\,\textmu J per read (Section~\ref{sec:e2e}) is priced at DART-PIM's candidate count, so the two per-read figures are not directly comparable.
 
 %=====================================================================================================
 \section{What to Build Instead: an Early-Rejection Near-Memory Filter}\label{sec:er}
@@ -335,7 +335,7 @@ DART-PIM in-memory filter~\cite{dartpim} & \multicolumn{2}{c}{37--46\,nJ} & \\
 \subsection{Effect on the crossover}
 Early rejection moves the break-even line of Section~\ref{sec:cmos} further down. If the in-memory filter also stops early in 32-row lockstep groups (89\% of the work), it matches the early-rejection filter with SRAM data only below 0.14--0.45\,fJ per switching event at error rates up to $3\times10^{-6}$, several times lower than before.
 
-\subsection{Whole-genome comparison with DART-PIM}
+\subsection{Whole-genome comparison with DART-PIM}\label{sec:e2e}
 To test the human-genome claim beyond chr21 we repeated the candidate and subarray runs on GRCh38 chr1 (230\,Mbp) and chr1+chr2 (471\,Mbp). Table~\ref{tab:e2e_scale} shows that a larger reference produces more decoy candidates per read, and more of them die early: filter work drops from 22.3\% to 15.7\% and energy per candidate with it. We then price DART-PIM's own workload, 389\,M reads with about \num{1000} filter candidates per read~\cite{dartpim}, using the chr1+chr2 numbers (the work fraction would fall further on the full genome; a log fit gives about 11\%). Table~\ref{tab:e2e} gives energy per read. Read transfer (0.20\,nJ per candidate, DART-PIM's figure) is charged to both sides; our verification is exact on the host, DART-PIM's is its in-memory affine aligner. Our reconstruction of DART-PIM (61--89\,\textmu J per read) agrees with its own system model (53--90\,\textmu J), and the early-rejection design uses 81--118$\times$ less with the reference in RRAM, the memory DART-PIM uses.
 
 \begin{table}[t]
@@ -409,7 +409,7 @@ Table~\ref{tab:techmap} places published device figures on the results. No publi
 \toprule
 Figure & Source & Outcome \\
 \midrule
-RRAM Scouting AND, 1.3--3.1$\times10^{-6}$ (not MAGIC) & \cite{brackmann2023}, derived from measurement & 0 lost reads in \num{200000} at $10^{-6}$; best case \\
+RRAM Scouting AND, 1.3--3.1$\times10^{-6}$ (not MAGIC) & \cite{brackmann2023}, measured (1T--1R, inputs 10 and 11) & 0 lost reads in \num{200000} at $10^{-6}$; best case \\
 CRAM NAND, $\sim6\times10^{-3}$ & \cite{lv2024}, measured & unusable, even with full TMR \\
 CRAM NAND, $2.1\times10^{-4}$ (200\% TMR) & \cite{lv2024}, projected & $\sim$1\% lost reads; full TMR needed \\
 CRAM NAND, $7.6\times10^{-6}$ (300\% TMR) & \cite{lv2024}, projected & 60--80\,ppm lost unprotected \\

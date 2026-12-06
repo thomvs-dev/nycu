@@ -37,3 +37,10 @@ repositories. 35 entries; 28 confirmed (with authors, venue, year and DOI or pag
 - irps2018: G. Sassine et al. (CEA-Leti), "Sub-pJ consumption and short latency time in RRAM arrays for high endurance
   applications", IRPS 2018.
 - Still open: nycu2026, sotmram2023, brackmann2023 (source of the error rates).
+
+## v3.2 (2026-12-06), from PDFs supplied by Thomas
+- sotmram2023: confirmed as Zhang, Liu, Wang, Lin, Zhao, Xie, IEEE TED 70(8):4150-4156, 2023, doi 10.1109/TED.2023.3288496. Abstract: "latency of 0.8 ns and low power dissipation of 2.804 fJ/bit" (device simulation). 2.8 fJ in the paper is correct.
+- brackmann2023: confirmed. Table 1 (experimental, 1T-1R, standard Scouting AND): FP 1.26e-6 (input 10), 1.17e-7 (01), 3.08e-6 (11). 1.3-3.1e-6 matches inputs 10 and 11. Scouting OR FPs are 1e-23 or lower. Entry is Adv. Intell. Syst. 6, 2300579 (2024).
+- genasm: 28 nm, 1 GHz, 0.334 mm2 and 101 mW per accelerator (incl. SRAM). It is not the source of the 16 nm Bitap aligner cited as nycu2026; that ISCAS 2026 paper (Xplore 11562281) is still needed. The paper cites it only by node, no numbers.
+- Wu et al. (TBioCAS 2025): added that it evaluates far fewer candidates per read (FM-index seeding + pre-filter) than DART-PIM's ~1000, so 0.41 uJ/read vs our 0.75 uJ/read are not directly comparable.
+- Still open: nycu2026 only.

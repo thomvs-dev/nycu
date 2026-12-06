@@ -1,0 +1,57 @@
+{
+ "tag": "chr21",
+ "reads": 1000,
+ "candidates": 38954,
+ "accepted": 1464,
+ "true_hits_accepted": 1002,
+ "p": {
+  "1e-05": {
+   "full": {
+    "false_reject": 0,
+    "false_reject_true_hit": 0,
+    "false_accept": 55
+   },
+   "early": {
+    "false_reject": 0,
+    "false_reject_true_hit": 0,
+    "false_accept": 0
+   }
+  },
+  "1e-04": {
+   "full": {
+    "false_reject": 4,
+    "false_reject_true_hit": 0,
+    "false_accept": 508
+   },
+   "early": {
+    "false_reject": 4,
+    "false_reject_true_hit": 0,
+    "false_accept": 7
+   }
+  },
+  "1e-03": {
+   "full": {
+    "false_reject": 18,
+    "false_reject_true_hit": 1,
+    "false_accept": 4683
+   },
+   "early": {
+    "false_reject": 20,
+    "false_reject_true_hit": 1,
+    "false_accept": 43
+   }
+  },
+  "1e-02": {
+   "full": {
+    "false_reject": 34,
+    "false_reject_true_hit": 9,
+    "false_accept": 35399
+   },
+   "early": {
+    "false_reject": 104,
+    "false_reject_true_hit": 29,
+    "false_accept": 490
+   }
+  }
+ }
+}

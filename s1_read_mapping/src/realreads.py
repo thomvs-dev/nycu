@@ -87,12 +87,19 @@ def kmer_hashes(s, k):
 
 
 def minimizers(s, k, w):
-    h = kmer_hashes(s, k)
-    if len(h) < w: return np.array([], np.int64), np.array([], np.uint64)
-    win = np.lib.stride_tricks.sliding_window_view(h, w)
-    idx = win.argmin(axis=1) + np.arange(len(win))
-    idx = np.unique(idx)
-    return idx, h[idx]
+    """(window) minimizers of s; computed in chunks of 5 M windows (identical to a single pass, bounded memory)"""
+    nwin = len(s) - k + 1 - w + 1
+    if nwin < 1: return np.array([], np.int64), np.array([], np.uint64)
+    ps, hs = [], []
+    for a in range(0, nwin, 5_000_000):
+        b = min(nwin, a + 5_000_000)
+        h = kmer_hashes(s[a:b + w - 1 + k - 1], k)              # k-mers a .. b+w-2
+        win = np.lib.stride_tricks.sliding_window_view(h, w)
+        i = np.unique(win.argmin(axis=1) + np.arange(len(win)))
+        ps.append(i + a); hs.append(h[i])
+    p = np.concatenate(ps); h = np.concatenate(hs)
+    p, u = np.unique(p, return_index=True)
+    return p, h[u]
 
 
 class Index:

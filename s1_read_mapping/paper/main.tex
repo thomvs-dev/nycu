@@ -28,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-Processing-in-memory (PIM) accelerators for genome read mapping run edit-distance filtering and alignment as hundreds of thousands of in-memory NOR operations per candidate, report large energy gains over CPUs and GPUs, and assume fault-free logic. We test both assumptions. We build verified gate-level (MAGIC NOR) netlists of a 150\,bp banded edit-distance filter and an affine aligner, inject transient, stuck-at and one-sided faults, and run end-to-end mapping on a bacterial genome and human chromosome~21. With exact host verification after the filter, read loss stays at about 200\,ppm (175--250) at a gate error rate of $10^{-5}$ on both genomes; when the aligner also runs in memory, silent, strictly worse mappings reach 500--550\,ppm at $10^{-6}$ on chr21. A per-cell diagonal-invariant check with selective host recompute protects the filter at 1.44$\times$ gates, better than triple modular redundancy at 3.1$\times$, but no scheme short of recomputing every candidate keeps losses below 50\,ppm at $10^{-4}$ or above. We then synthesise the same filter in standard cells (45\,nm and 7\,nm, post-route, SDF-timed gate-level power): 0.69\,nJ per filter run at 45\,nm, below the best published digital filter normalised to the same task. Combining measured switching activity, protection cost and data placement, in-memory filtering uses less energy than the CMOS filter only below 1.4--2.3\,fJ per switching event at error rates $\le 3\times10^{-6}$, and at no energy above about $10^{-4}$. Published figures range from 2.8\,fJ (single-device simulation) to about 1\,pJ (measured array programming), and measured stateful-gate error rates are about $6\times10^{-3}$. The energy gains reported for in-memory read mapping come from CPU and GPU baselines, not from in-memory logic. What pays off instead is a CMOS filter beside the array that stops each candidate as soon as it cannot pass: it is exact, uses 2.8$\times$ less energy (200\,pJ per chr21 candidate) and has 4.6$\times$ the throughput for 6\% more area; with the reference in on-chip SRAM a candidate costs 0.25--0.36\,nJ, about 100--180$\times$ less than the in-memory filter.
+Processing-in-memory (PIM) accelerators for genome read mapping run edit-distance filtering and alignment as hundreds of thousands of in-memory NOR operations per candidate, report large energy gains over CPUs and GPUs, and assume fault-free logic. We test both assumptions. We build verified gate-level (MAGIC NOR) netlists of a 150\,bp banded edit-distance filter and an affine aligner, inject transient, stuck-at and one-sided faults, and run end-to-end mapping on a bacterial genome and human chromosome~21. With exact host verification after the filter, read loss stays at about 200\,ppm (175--250) at a gate error rate of $10^{-5}$ on both genomes; when the aligner also runs in memory, silent, strictly worse mappings reach 500--550\,ppm at $10^{-6}$ on chr21. A per-cell diagonal-invariant check with selective host recompute protects the filter at 1.44$\times$ gates, better than triple modular redundancy at 3.1$\times$, but no scheme short of recomputing every candidate keeps losses below 50\,ppm at $10^{-4}$ or above. We then synthesise the same filter in standard cells (45\,nm and 7\,nm, post-route, SDF-timed gate-level power): 0.69\,nJ per filter run at 45\,nm, below the best published digital filter normalised to the same task. Combining measured switching activity, protection cost and data placement, in-memory filtering uses less energy than the CMOS filter only below 1.4--2.3\,fJ per switching event at error rates $\le 3\times10^{-6}$, and at no energy above about $10^{-4}$. Published figures range from 2.8\,fJ (single-device simulation) to about 1\,pJ (measured array programming), and measured stateful-gate error rates are about $6\times10^{-3}$. The energy gains reported for in-memory read mapping come from CPU and GPU baselines, not from in-memory logic. What pays off instead is a CMOS filter beside the array that stops each candidate as soon as it cannot pass: it is exact, uses 2.8$\times$ less energy (200\,pJ per chr21 candidate) and has 4.6$\times$ the throughput for 6\% more area; at DART-PIM's own human-genome workload it uses 0.75\,\textmu J per read with the reference in RRAM, 81--118$\times$ less, and it keeps every mapping exact with a 1.65$\times$ timing margin that allows about 0.72--0.84\,V at full speed.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -37,7 +37,7 @@ Processing-in-memory, stateful logic, MAGIC, fault injection, reliability, genom
 
 %=====================================================================================================
 \section{Introduction}
-\IEEEPARstart{S}{hort-read} mapping spends most of its time checking candidate reference locations with an edit-distance filter and then aligning the survivors. Processing-in-memory (PIM) designs move both steps into the memory array: DART-PIM~\cite{dartpim} evaluates a banded Wagner--Fischer filter as \num{254585} MAGIC NOR operations per candidate and the affine aligner as \num{1288281}; RAPIDx~\cite{rapidx}, CRAM-based aligners~\cite{cramseq,chowdhury2020} and SieveMem~\cite{sievemem} follow the same idea with other cells. Their reported gains are measured against CPUs and GPUs, and their logic is assumed to be exact.
+\IEEEPARstart{S}{hort-read} mapping spends most of its time checking candidate reference locations with an edit-distance filter and then aligning the survivors. Processing-in-memory (PIM) designs move both steps into the memory array: DART-PIM~\cite{dartpim} evaluates a banded Wagner--Fischer filter as \num{254585} MAGIC NOR operations per candidate and the affine aligner as \num{1288281}; RAPIDx~\cite{rapidx}, a CRAM-based aligner~\cite{chowdhury2020} and SieveMem~\cite{sievemem} follow the same idea with other cells. Their reported gains are measured against CPUs and GPUs, and their logic is assumed to be exact.
 
 Both assumptions matter for a decision kernel. A filter that compares a distance with a threshold turns a small arithmetic error into a lost read or an extra verification, and an in-memory aligner that picks the best of several near-repeats turns it into a silent wrong mapping. Stateful logic is also not free: each NOR costs an initialisation write and a conditional switch, while a CMOS gate costs about a femtojoule. The relevant comparison is therefore not PIM against a CPU but PIM, with whatever protection its error rate demands, against a CMOS circuit that computes the same function with the same data placement.
 
@@ -50,7 +50,7 @@ Contributions:
 \item A protection study with faulted voters: carry-level TMR, last-rows TMR, full TMR, and a per-cell diagonal-invariant check with selective host recompute that beats full TMR at 1.44$\times$ gates; and fixes for silent wrong mappings, of which only exact host alignment or full TMR are complete.
 \item A same-function CMOS baseline: row-serial and glitch-free systolic filters (3- and 4-bit) on Nangate45 and ASAP7, post-route, SDF-timed gate-level power on real windows, normalised against GenASM, SMX and two 2025--2026 read-mapping chips.
 \item A fault-aware crossover map (energy per switching event $\times$ gate error rate) with measured switching activity, protection cost, host work and two data-placement models, plus throughput density and endurance per human genome, with every published device figure placed on it.
-\item An early-rejection near-memory filter: an exact kill test for the systolic filter, post-route results (2.8$\times$ less energy and 4.6$\times$ throughput for 6\% area), and a cycle-level subarray model with SRAM, RRAM and DRAM reference storage on chr21.
+\item An early-rejection near-memory filter: an exact kill test for the systolic filter, post-route results (2.8$\times$ less energy and 4.6$\times$ throughput for 6\% area), a cycle-level subarray model with SRAM, RRAM and DRAM reference storage on chr21, chr1 and chr1+chr2, a per-read comparison at DART-PIM's workload, and timing-error and register-fault injection on the routed netlist.
 \end{enumerate}
 
 %=====================================================================================================
@@ -333,7 +333,68 @@ DART-PIM in-memory filter~\cite{dartpim} & \multicolumn{2}{c}{37--46\,nJ} & \\
 \end{table}
 
 \subsection{Effect on the crossover}
-Early rejection moves the break-even line of Section~\ref{sec:cmos} further down. If the in-memory filter also stops early in 32-row lockstep groups (89\% of the work), it matches the early-rejection filter with SRAM data only below 0.14--0.45\,fJ per switching event at error rates up to $3\times10^{-6}$, several times lower than before. The speed-up can also be traded for supply voltage: at the baseline's throughput the filter could run at 0.6--0.7\,V instead of 1.1\,V, which would bring it to about 60--80\,pJ per candidate (alpha-power delay model, outside the characterised library; projected).
+Early rejection moves the break-even line of Section~\ref{sec:cmos} further down. If the in-memory filter also stops early in 32-row lockstep groups (89\% of the work), it matches the early-rejection filter with SRAM data only below 0.14--0.45\,fJ per switching event at error rates up to $3\times10^{-6}$, several times lower than before.
+
+\subsection{Whole-genome comparison with DART-PIM}
+To test the human-genome claim beyond chr21 we repeated the candidate and subarray runs on GRCh38 chr1 (230\,Mbp) and chr1+chr2 (471\,Mbp). Table~\ref{tab:e2e_scale} shows that a larger reference produces more decoy candidates per read, and more of them die early: filter work drops from 22.3\% to 15.7\% and energy per candidate with it. We then price DART-PIM's own workload, 389\,M reads with about \num{1000} filter candidates per read~\cite{dartpim}, using the chr1+chr2 numbers (the work fraction would fall further on the full genome; a log fit gives about 11\%). Table~\ref{tab:e2e} gives energy per read. Read transfer (0.20\,nJ per candidate, DART-PIM's figure) is charged to both sides; our verification is exact on the host, DART-PIM's is its in-memory affine aligner. Our reconstruction of DART-PIM (61--89\,\textmu J per read) agrees with its own system model (53--90\,\textmu J), and the early-rejection design uses 81--118$\times$ less with the reference in RRAM, the memory DART-PIM uses.
+
+\begin{table}[t]
+\centering
+\caption{Early rejection on larger human references (0.2\% read error, systolic filter, SDF-timed).}
+\label{tab:e2e_scale}
+\scriptsize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Reference & Cand/read & Accepted & Work & E/cand RRAM & E/cand SRAM \\
+\midrule
+chr21 (38\,Mbp) & 38.8 & 3.8\% & 0.223 & 0.51\,nJ & 0.25--0.36\,nJ \\
+chr1 (230\,Mbp) & 68.5 & 2.6\% & 0.182 & 0.45\,nJ & 0.21--0.31\,nJ \\
+chr1+2 (471\,Mbp) & 93.3 & 1.6\% & 0.157 & 0.41\,nJ & 0.19--0.28\,nJ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Energy per read at DART-PIM's workload (\num{1000} candidates per read).}
+\label{tab:e2e}
+\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & Filter & Reads & Verification & Total \\
+\midrule
+Early rejection, RRAM reference & 0.41\,\textmu J & 0.20 & 0.14 & 0.75\,\textmu J \\
+Early rejection, SRAM buffers & 0.28\,\textmu J & 0.20 & 0.14 & 0.62\,\textmu J \\
+DART-PIM~\cite{dartpim} & 57--85\,\textmu J & 0.20 & 3.0 & 61--89\,\textmu J \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mapping quality follows from exactness. The early-rejection filter makes the same accept decision as the integer filter on every candidate we simulated, so with exact verification it loses no read and produces no wrong mapping that the fault-free filter would not. The in-memory filter on the same reads loses 50, 175 and \num{1200}\,ppm at gate error rates of $3\times10^{-6}$, $10^{-5}$ and $3\times10^{-5}$ (Section~\ref{sec:protect}), and an in-memory aligner adds 500--550\,ppm silent wrong mappings already at $10^{-6}$.
+
+\subsection{Faults and voltage scaling}
+\emph{Timing errors.} We scale every delay of the routed netlist's SDF (cells, wires and clock tree) by a factor $k$, which stands for a lower supply at the same clock, and rerun the gate-level simulation, so late paths are sampled stale at the clock edge. Table~\ref{tab:timing} gives the result. At 909\,MHz no decision is wrong up to $k=1.65$, although static timing allows only $k=1.25$: the paths that the data exercise are shorter than the worst path. The first errors are false rejections of accepted candidates in the output minimum chain; the kill flag, which comes from registered single-cell comparisons, is never wrong first. With an alpha-power delay model ($V_{th}$ 0.35--0.45\,V, $\alpha$ 1.3--1.5), $k=1.65$ corresponds to 0.72--0.84\,V, i.e.\ 85--116\,pJ per candidate at the same throughput (projected; the library is characterised only at 1.1\,V). If the clock is slowed to the throughput of the filter without early rejection, the margin grows to $k=7.5$. Running beyond the margin is not worth it: errors are lost hits, not extra work.
+
+\begin{table}[t]
+\centering
+\caption{Timing errors with all routed delays scaled by $k$ (\num{2000} chr21 / \num{2000} \emph{B.~fragilis} candidates).}
+\label{tab:timing}
+\scriptsize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}llll@{}}
+\toprule
+Clock & No error up to & First errors & Kill flag wrong \\
+\midrule
+1.1\,ns, chr21 & $k=1.65$ & 1--3 false rejects ($k\ge1.68$) & never \\
+1.1\,ns, \emph{B.~fragilis} & $k=1.9$ & distance only ($k=2.0$) & never \\
+5.06\,ns, chr21 & $k=7.5$ & 3 false rejects ($k=8$) & never \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Register faults.} To compare with the in-memory study, we flip one bit of a band-cell register with probability $p$ per evaluation, with the same fault field for the filter with and without early rejection (chr21, \num{38954} candidates). Early rejection removes nearly all fault-caused false accepts (508 to 7 at $p=10^{-4}$, \num{4683} to 43 at $10^{-3}$), because a killed candidate cannot be revived by a later fault. False rejects are unchanged up to $10^{-3}$ (4 and 18--20, at most one true hit) and rise only at $10^{-2}$ (34 to 104), where one corrupted row can trigger a kill. CMOS register error rates are many orders of magnitude below these values.
+
+\subsection{Sensitivity}
+Filter work stays between 16.5\% and 22.3\% for read error rates from 0.2\% to 2\% and thresholds of 4 and 6, so energy per candidate stays within 188--353\,pJ with SRAM data (Table~\ref{tab:er_sys} conditions). Halving or doubling every memory energy per bit moves the result to 240--498\,pJ (SRAM), 370--792\,pJ (RRAM) and 300--1320\,pJ (DRAM), still at least 28$\times$ below DART-PIM's 37--46\,nJ filter run.
 
 %=====================================================================================================
 \section{Technology Map and Design Rules}
@@ -359,10 +420,10 @@ CRAM-ER, $2\times10^{-6}$ (133\% TMR) & \cite{cramer}, modelled & below the wall
 
 %=====================================================================================================
 \section{Limitations}
-The netlists are ours; DART-PIM's are not public, so energy uses its gate count and fault statistics use ours. Two genomes were studied, chr21 at \num{20000} reads per seed (memory-limited), and the full human genome (about 1,000 candidates per read) was not run. Faults are independent per gate; correlated faults are not modelled. Crossbar placement, line and driver energy are covered only by DART-PIM's overhead factor. Digital data movement uses literature values. Synthesis used 2022 OpenROAD with current OpenSTA; ASAP7 timed simulation is approximate (no interconnect delays). MAGIC gate error rates have not been measured below about $10^{-3}$. The subarray model has one port per subarray and no bank contention or refresh, its memory energies are published values rather than our circuits, and the voltage-scaling figure is projected.
+The netlists are ours; DART-PIM's are not public, so energy uses its gate count and fault statistics use ours. Two genomes were studied, chr21 at \num{20000} reads per seed (memory-limited), and the full human genome (about 1,000 candidates per read) was not run. Faults are independent per gate; correlated faults are not modelled. Crossbar placement, line and driver energy are covered only by DART-PIM's overhead factor. Digital data movement uses literature values. Synthesis used 2022 OpenROAD with current OpenSTA; ASAP7 timed simulation is approximate (no interconnect delays). MAGIC gate error rates have not been measured below about $10^{-3}$. The subarray model has one port per subarray and no bank contention or refresh, its memory energies are published values rather than our circuits, the timing-error model scales all delays uniformly and ignores PVT variation, the voltage mapping uses an alpha-power model outside the characterised library, and the human-genome comparison extrapolates from 471\,Mbp to DART-PIM's whole-genome candidate count.
 
 \section{Conclusion}
-At gate level, in-memory edit-distance filtering is robust when an exact host step follows it: most faults are masked, and a cheap invariant check handles the rest up to about $3\times10^{-5}$. In-memory alignment is not: it produces silent wrong mappings that grow with candidates per read. Against a same-function CMOS filter with the same data placement, the in-memory filter saves energy only below about 2\,fJ per switching event and $3\times10^{-6}$ errors per gate, and never above about $10^{-4}$. No published device meets both. The gains reported for in-memory read mapping come from CPU and GPU baselines. The better use of the array is as storage for a CMOS filter beside it that rejects candidates early: exact, 2.8$\times$ less energy and 4.6$\times$ the throughput of the same filter without it, and two orders of magnitude below in-memory filtering. Netlists, simulator, RTL and scripts are released at \todo{public URL}.
+At gate level, in-memory edit-distance filtering is robust when an exact host step follows it: most faults are masked, and a cheap invariant check handles the rest up to about $3\times10^{-5}$. In-memory alignment is not: it produces silent wrong mappings that grow with candidates per read. Against a same-function CMOS filter with the same data placement, the in-memory filter saves energy only below about 2\,fJ per switching event and $3\times10^{-6}$ errors per gate, and never above about $10^{-4}$. No published device meets both. The gains reported for in-memory read mapping come from CPU and GPU baselines. The better use of the array is as storage for a CMOS filter beside it that rejects candidates early: exact, 2.8$\times$ less energy and 4.6$\times$ the throughput of the same filter without it, and two orders of magnitude below in-memory filtering per read on the human genome (81--118$\times$ against DART-PIM at its own workload). Netlists, simulator, RTL and scripts are released at \todo{public URL}.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

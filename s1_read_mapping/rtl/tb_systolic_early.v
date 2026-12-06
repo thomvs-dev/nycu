@@ -30,7 +30,7 @@ module tb;
 `endif
     integer cand [0:1], base [0:1];          // candidate in slot (-1 none) and its schedule base
     integer fifo [0:`N-1]; integer fh, ft;   // candidates whose last row entered, in output order
-    integer c, s, i, nxt, errs, kills, kbad, outs, accd, accr, dref, lastev, T;
+    integer c, s, i, nxt, errs, kills, kbad, outs, accd, accr, dref, lastev, T, fr, fa;
     function integer dist_of(input integer n); dist_of = vec[n][VW-1 -: 4]; endfunction
     task check_kill(input integer sl, input integer cyc);
         begin
@@ -49,7 +49,7 @@ module tb;
         $sdf_annotate(`SDF, tb.dut);
 `endif
         $readmemh(`VEC, vec);
-        errs = 0; kills = 0; kbad = 0; outs = 0; accd = 0; accr = 0; fh = 0; ft = 0; nxt = 0; lastev = 0;
+        fr = 0; fa = 0; errs = 0; kills = 0; kbad = 0; outs = 0; accd = 0; accr = 0; fh = 0; ft = 0; nxt = 0; lastev = 0;
         cand[0] = -1; cand[1] = -1; base[0] = 0; base[1] = 0;
         repeat (3) @(negedge clk);
         rst = 0;
@@ -83,6 +83,8 @@ module tb;
                     errs = errs + 1;
                 end
                 accd = accd + accept; accr = accr + (dref <= TH);
+                if (accept !== 1'b1 && dref <= TH) fr = fr + 1;
+                if (accept === 1'b1 && dref > TH) fa = fa + 1;
                 fh = fh + 1; outs = outs + 1; lastev = c;
             end
 `ifndef NOKILL
@@ -94,6 +96,7 @@ module tb;
         end
         $display("RESULT vectors %0d mismatches %0d kills %0d bad_kills %0d survivors %0d accepts dut %0d ref %0d cycles %0d",
                  `N, errs + kbad, kills, kbad, outs, accd, accr, lastev + 1);
+        $display("DECISIONS false_reject_out %0d false_accept %0d bad_kills %0d edist_errors %0d", fr, fa, kbad, errs);
         $finish;
     end
 endmodule

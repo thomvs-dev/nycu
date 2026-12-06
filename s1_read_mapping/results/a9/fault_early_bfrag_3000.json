@@ -1,0 +1,57 @@
+{
+ "tag": "bfrag",
+ "reads": 3000,
+ "candidates": 5070,
+ "accepted": 3111,
+ "true_hits_accepted": 3000,
+ "p": {
+  "1e-05": {
+   "full": {
+    "false_reject": 1,
+    "false_reject_true_hit": 1,
+    "false_accept": 3
+   },
+   "early": {
+    "false_reject": 1,
+    "false_reject_true_hit": 1,
+    "false_accept": 0
+   }
+  },
+  "1e-04": {
+   "full": {
+    "false_reject": 0,
+    "false_reject_true_hit": 0,
+    "false_accept": 24
+   },
+   "early": {
+    "false_reject": 0,
+    "false_reject_true_hit": 0,
+    "false_accept": 0
+   }
+  },
+  "1e-03": {
+   "full": {
+    "false_reject": 5,
+    "false_reject_true_hit": 2,
+    "false_accept": 178
+   },
+   "early": {
+    "false_reject": 5,
+    "false_reject_true_hit": 2,
+    "false_accept": 2
+   }
+  },
+  "1e-02": {
+   "full": {
+    "false_reject": 35,
+    "false_reject_true_hit": 29,
+    "false_accept": 1642
+   },
+   "early": {
+    "false_reject": 92,
+    "false_reject_true_hit": 81,
+    "false_accept": 12
+   }
+  }
+ }
+}
